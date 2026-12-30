@@ -6,17 +6,29 @@
   const tags = page.tags && page.tags.toArray ? page.tags.toArray() : [];
   const rt = calcReadTime(page);
   const wc = calcWords(page);
+  const tocCfg = theme.toc || {};
+  const postCfg = theme.post || {};
+  const wcCfg = postCfg.word_count || {};
+  const showWc = wcCfg.wordcount !== false;
+  const showMin = wcCfg.min2read !== false;
+  const dateFmt = postCfg.datetime_format || 'YYYY-MM-DD';
   let tocHtml = '';
-  if (page.toc !== false) {
-    try { tocHtml = toc(page.content, { list_number: false, max_depth: 4 }); } catch (e) { tocHtml = ''; }
+  if (page.toc !== false && tocCfg.enable !== false) {
+    try { tocHtml = toc(page.content, { list_number: !!tocCfg.number, max_depth: 4 }); } catch (e) { tocHtml = ''; }
   }
   const hasToc = tocHtml && tocHtml.trim().length > 0;
   const updatedDate = postUpdated(page) || (page.updated ? new Date(page.updated) : null);
   const updatedTs = updatedDate && !isNaN(updatedDate.getTime()) ? updatedDate.getTime() : 0;
   const dateTs = new Date(page.date).getTime();
   const showUpdated = updatedTs && updatedTs - dateTs > 86400000;
-  const showComments = page.comments !== false && theme.comments && theme.comments.enable && theme.comments.provider === 'waline' && theme.comments.waline && theme.comments.waline.server_url;
-  const waline = (theme.comments && theme.comments.waline) || {};
+  const commentCfg = theme.comment || {};
+  const waline = commentCfg.waline || {};
+  const showComments = page.comments !== false && commentCfg.enable && (commentCfg.use || 'waline') === 'waline' && waline.server_url;
+  const metaParts = [];
+  metaParts.push('<span class="meta-item"><svg width="15" height="15" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="' + date_xml(page.date) + '">' + date(page.date, dateFmt) + '</time></span>');
+  if (showWc) metaParts.push('<span class="meta-item"><svg width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>' + wc + ' 字</span>');
+  if (showMin) metaParts.push('<span class="meta-item"><svg width="15" height="15" aria-hidden="true"><use href="#i-clock"/></svg>' + rt + ' 分钟阅读</span>');
+  if (showUpdated) metaParts.push('<span class="meta-item">更新于 ' + date(updatedDate, dateFmt) + '</span>');
 %>
 <article class="post" style="--hue:<%= hue %>">
   <header class="post-hero">
@@ -37,24 +49,10 @@
       </nav>
       <h1 class="post-title"><%= page.title %></h1>
       <div class="post-meta">
-        <span class="meta-item">
-          <svg width="15" height="15" aria-hidden="true"><use href="#i-calendar"/></svg>
-          <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
-        </span>
-        <span class="meta-dot"></span>
-        <span class="meta-item">
-          <svg width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>
-          <%= wc %> 字
-        </span>
-        <span class="meta-dot"></span>
-        <span class="meta-item">
-          <svg width="15" height="15" aria-hidden="true"><use href="#i-clock"/></svg>
-          <%= rt %> 分钟阅读
-        </span>
-        <% if (showUpdated) { %>
-        <span class="meta-dot"></span>
-        <span class="meta-item">更新于 <%= date(updatedDate, 'YYYY-MM-DD') %></span>
-        <% } %>
+        <% metaParts.forEach(function (part, i) { %>
+          <% if (i > 0) { %><span class="meta-dot"></span><% } %>
+          <%- part %>
+        <% }) %>
       </div>
       <% if (tags.length) { %>
       <div class="post-tags">

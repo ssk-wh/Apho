@@ -1,7 +1,16 @@
+<%
+  const scrollCfg = theme.scroll || {};
+  const codeBlockCfg = theme.code_block || {};
+  const codeTools = !codeBlockCfg.tools || codeBlockCfg.tools.enable !== false;
+  const injectCfg = theme.inject || {};
+  const injectJs = injectCfg.enable ? (injectCfg.js || []).filter(Boolean) : [];
+  const bodyClasses = [is_home() ? 'is-home' : (is_post() ? 'is-post' : 'is-page')];
+  if (scrollCfg.progress_bar === false) bodyClasses.push('no-progress');
+%>
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">
 <%- partial('_partial/head') %>
-<body class="<%= is_home() ? 'is-home' : (is_post() ? 'is-post' : 'is-page') %>">
+<body class="<%= bodyClasses.join(' ') %>" data-code-tools="<%= codeTools ? 'true' : 'false' %>">
   <%- partial('_partial/icons') %>
   <a class="skip-link" href="#main">跳到正文</a>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
@@ -17,6 +26,9 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
     <img src="" alt="">
   </div>
-  <script src="<%= url_for('/js/main.js') %>?v=1.1.0" defer></script>
+  <script src="<%= url_for('/js/main.js') %>?v=1.2.0" defer></script>
+  <% injectJs.forEach(function (src) { %>
+  <script src="<%= url_for(src) %>"></script>
+  <% }) %>
 </body>
 </html>

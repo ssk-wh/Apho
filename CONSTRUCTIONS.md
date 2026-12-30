@@ -1,0 +1,257 @@
+# Apho 配置与使用说明（CONSTRUCTIONS）
+
+> 本文档说明 Apho 主题的**安装、页面创建、配置项、文章写法与常见问题**。只想看效果请回到 [README.md](README.md)。
+
+## 1. 安装
+
+```bash
+cd your-hexo-blog
+
+# 方式一：git clone 到 themes/apho（最简单）
+git clone https://github.com/ssk-wh/Apho.git themes/apho
+
+# 方式二：作为子模块引用（便于跟随上游更新）
+git submodule add https://github.com/ssk-wh/Apho.git themes/apho
+
+# 必需/可选插件
+npm install hexo-generator-searchdb --save   # 站内搜索（不使用搜索可跳过，并在配置里关闭 local_search）
+```
+
+在博客根目录 `_config.yml` 中设置：
+
+```yaml
+theme: apho
+
+# 站内搜索：生成 /search.json，主题按需加载
+search:
+  path: search.json
+  field: post
+  content: true
+  format: striptags
+
+# 首页分页：每页卡片数（建议 3 的倍数，默认 12）
+index_generator:
+  per_page: 12
+
+# 归档：合并成一页完整时间线（按年分组）
+archive_generator:
+  enabled: true
+  per_page: 0
+  yearly: false
+  monthly: false
+  daily: false
+  order_by: -date
+```
+
+> 如果同时安装了 `hexo-generator-index`，主题内置的首页分页生成器会覆盖它的首页输出（第 1 页 = 置顶推荐 + N 张卡片，第 2 页起每页 N 张卡片），无需额外配置。
+
+### 主题配置覆盖方式
+
+主题默认配置在 `themes/apho/_config.yml`。**推荐在博客根目录新建 `_config.apho.yml`**（Hexo 会自动与主题默认配置深度合并，升级主题不会丢失你的配置）。下文所有键都写在 `_config.apho.yml` 中。
+
+## 2. 创建需要的页面
+
+```bash
+hexo new page tags
+hexo new page categories
+hexo new page about
+hexo new page links
+```
+
+| 页面 | 文件 | 要求 |
+| --- | --- | --- |
+| 标签 | `source/tags/index.md` | 保持 `title: tags` |
+| 分类 | `source/categories/index.md` | 保持 `title: categories` |
+| 关于 | `source/about/index.md` | 保持 `title: About`，正文 Markdown |
+| 友链 | `source/links/index.md` | 保持 `title: links`；数据在 `source/_data/links.yml` |
+
+`source/_data/links.yml` 示例：
+
+```yaml
+- name: 示例博客
+  link: https://example.com/
+  description: 一句话介绍
+  avatar: https://example.com/avatar.png
+```
+
+## 3. 配置项说明
+
+### 3.1 `base_info` 基础信息
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `title` | `"[Your Blog]"` | 站点标题（页面 `<title>`、OG）；留空使用站点 `_config.yml` 的 `title` |
+| `author` | `"[your name]"` | 作者（页脚版权、关于页）；留空使用站点 `_config.yml` 的 `author` |
+| `avatar` | `""` | 关于页头像图片路径（如 `/images/avatar.png`）；留空显示字母品牌标 |
+| `logo` | `""` | 页头 logo 图片路径；留空显示字母品牌标 |
+| `favicon` | `/images/logo.svg` | 浏览器标签图标路径 |
+| `mark` | `S` | 字母品牌标中的单字母（无 `logo` 时生效） |
+| `name` | `"[your name]"` | 页头/页脚品牌名主体（示例占位，使用前改成自己的名字） |
+| `suffix` | `blog` | 品牌名灰色后缀；留空则不显示后缀与圆点 |
+| `since` | `2020` | 页脚版权起始年份 |
+
+### 3.2 `menu` 导航菜单
+
+对象结构 `{ label: 中文标签, en: 移动端副标题, path: 路径 }`，**键的顺序即导航展示顺序**。可增删键，常用路径：
+
+```yaml
+menu:
+  home:       { label: 首页, en: Home, path: / }
+  archives:   { label: 归档, en: Archive, path: /archives/ }
+  tags:       { label: 标签, en: Tags, path: /tags/ }
+  categories: { label: 分类, en: Categories, path: /categories/ }
+  links:      { label: 友链, en: Links, path: /links/ }
+  about:      { label: 关于, en: About, path: /about/ }
+```
+
+### 3.3 `first_screen` 首页首屏
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enable` | `true` | 是否显示首页 hero 首屏；`false` 时首页直接显示文章卡片网格 |
+| `badge` | `"HELLO, WORLD"` | 顶部小徽章文案 |
+| `title` | `"持续记录，"` | 主标题第一行 |
+| `title_accent` | `"保持热爱。"` | 主标题第二行（渐变强调） |
+| `description` | `""` | 内容定位说明，如 `"Linux · C++ · Qt · 系统与工具笔记"` |
+| `tagline` | `"Keep writing and Keep loving."` | 个人格言 |
+| `announcement` | `""` | 公告/签名，可留空 |
+
+### 3.4 `social_contact` 社交链接
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `github` | `""` | GitHub 主页链接，留空不显示 |
+| `email` | `""` | 邮箱地址，留空不显示 |
+| `rss` | `/atom.xml` | RSS 路径（配合 `rss.enable`，留空不显示） |
+
+### 3.5 `scroll` 滚动行为
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `progress_bar` | `true` | 文章页顶部阅读进度条 |
+
+### 3.6 `home` 首页文章列表
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `per_page_options` | `[12, 24, 36, 48]` | 列表底部「每页显示」选项；必须为 ≥3 的 3 的倍数，默认每页条数取站点 `index_generator.per_page` |
+| `show_stats` | `true` | hero 统计卡（文章数/分类数/标签数/起始年） |
+| `show_category` | `true` | 封面左上角显示分类标签 |
+| `show_tags` | `true` | 卡片底部显示标签 |
+| `post_datetime` | `created` | 卡片日期：`created` 发布日期 / `updated` 最后修改时间（取 git 提交时间） |
+
+### 3.7 `post` 文章页
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `word_count.wordcount` | `true` | 文章信息区显示字数 |
+| `word_count.min2read` | `true` | 文章信息区显示预计阅读时长 |
+| `datetime_format` | `YYYY-MM-DD` | 文章日期/更新于的显示格式（支持 `YYYY` `MM` `DD` `HH` `mm` `ss`） |
+
+### 3.8 `toc` 文章目录
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enable` | `true` | 是否生成文章目录；单篇文章可在 front-matter 写 `toc: false` 关闭 |
+| `number` | `false` | 目录项前是否加序号 |
+
+### 3.9 `code_block` 代码块
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `tools.enable` | `true` | 显示代码块顶栏语言标签与「复制代码」按钮 |
+
+### 3.10 `local_search` 站内搜索
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enable` | `true` | 是否启用站内搜索（需安装 `hexo-generator-searchdb` 并生成 `search.json`） |
+| `path` | `/search.json` | 搜索索引文件路径 |
+
+快捷键：`/` 或 `Ctrl/⌘ + K` 打开搜索；`↑` `↓` 选择、`Enter` 打开、`Esc` 关闭。
+
+### 3.11 `comment` 评论
+
+目前支持 Waline，评论区滚动进入视口或点击「加载评论区」时才加载资源。
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enable` | `false` | 是否启用评论；单篇文章可写 `comments: false` 关闭 |
+| `use` | `waline` | 评论系统（目前仅 `waline`） |
+| `waline.server_url` | `""` | Waline 服务端地址，如 `https://your-waline-server.example.com/` |
+| `waline.reaction` | `true` | 是否显示表情回应 |
+| `waline.version` | `"3"` | Waline 客户端主版本（从 jsDelivr 加载） |
+
+### 3.12 `rss`
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enable` | `true` | 是否输出 RSS 链接（需 `hexo-generator-feed`）；同时控制页脚 RSS 按钮 |
+
+### 3.13 `lazyload`
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enable` | `true` | 文章图片自动添加 `loading="lazy" decoding="async"` |
+
+### 3.14 `footer` 页脚
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `record.enable` | `false` | 是否显示备案信息 |
+| `record.list` | `[]` | 备案列表，形如 `- code: 备案号  link: https://beian.miit.gov.cn` |
+
+### 3.15 `inject` 自定义注入
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enable` | `false` | 是否把下面列表注入页面 |
+| `css` | `[]` | 额外 CSS 路径列表（相对于站点根目录），注入到 `<head>` |
+| `js` | `[]` | 额外 JS 路径列表，注入到 `</body>` 前 |
+
+## 4. 文章写法
+
+常规 Hexo Front-matter，Apho 额外支持以下字段：
+
+```yaml
+---
+title: 文章标题
+date: 2025-07-22 10:00:00
+tags: [Linux, Qt]
+categories: Linux
+cover: /images/cover.png   # 可选：手动指定封面（优先于自动选图）
+sticky: 9002               # 可选：置顶权重，数字越大越靠前；首页 hero 展示权重最高者
+toc: false                 # 可选：关闭本文目录
+comments: false            # 可选：关闭本文评论
+---
+```
+
+### 封面规则
+
+1. Front-matter 写了 `cover` → 直接使用；
+2. 否则扫描文章内容里的本地图片：要求真实尺寸 ≥ **480×260**，按「宽高比最接近 2.3:1」选出最佳（同比例优先高分辨率）；
+3. 图片会铺满封面并略微斜放，叠加分类色渐变、网格线与圆圈装饰，hover 时旋转放大；
+4. 没有可用图片 → 分类首字母 + 渐变动效封面。
+
+图片建议放在文章同名资源目录（站点开启 `post_asset_folder: true`），用相对文件名引用。
+
+### 置顶与首页分页
+
+- 首页第 1 页：hero 右侧展示 `sticky` 数值最高的一篇（同权重取日期更新）；下面网格展示其余文章。
+- 每页张数取站点 `index_generator.per_page`（默认 12，3 列 × 4 行整行对齐）。
+- 列表底部可切换 `12 / 24 / 36 / 48` 篇每页（由 `home.per_page_options` 决定），无刷新重排并写入 `localStorage('apho-per-page')`；也支持 `?per=24&page=2` 直接打开。
+- 「更新于」显示的是文章文件最后一次 git 提交日期；浅克隆仓库需先 `git fetch --unshallow` 才能读取完整历史。
+
+## 5. 常见问题
+
+**搜索打开为空 / 404？** 确认已安装 `hexo-generator-searchdb`，站点 `_config.yml` 的 `search.path` 为 `search.json`，重新生成后检查 `public/search.json`；`hexo server` 运行期间执行 `hexo clean/generate` 后需重启 server。
+
+**文章有图但封面仍是首字母？** 自动选图只识别文章内引用的本地图片，且要求尺寸 ≥480×260、宽高比在 0.4–6 之间；小图标、外链图片会被忽略。用 front-matter `cover:` 可强制指定。
+
+**评论加载失败？** 确认 `comment.enable: true` 且 `waline.server_url` 可访问、浏览器能访问 `cdn.jsdelivr.net`。
+
+**导航里的友链 / 关于页 404？** 需先 `hexo new page links`、`hexo new page about` 且页面标题分别为 `links` / `About`。
+
+**改了主题不生效？** `hexo server` 不热更新主题文件，重启服务；确认站点 `_config.yml` 已设置 `theme: apho`。
+
+**代码块行号错位？** Apho 已统一行号与代码行样式，无需额外配置；不要给 `.gutter .line` 再加 `display: block`。

@@ -1,5 +1,10 @@
-<% if (theme.search && theme.search.enable) { %>
-<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="站内搜索" aria-hidden="true" data-search-path="<%= url_for(theme.search.path || '/search.json') %>">
+<%
+  const searchCfg = theme.local_search || {};
+  const searchEnabled = searchCfg.enable !== false;
+  const searchPath = url_for(searchCfg.path || '/search.json');
+%>
+<% if (searchEnabled) { %>
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="站内搜索" aria-hidden="true" data-search-path="<%= searchPath %>">
   <div class="search-backdrop" data-search-close></div>
   <div class="search-panel">
     <div class="search-bar">

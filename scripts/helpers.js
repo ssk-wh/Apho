@@ -311,11 +311,14 @@ hexo.extend.helper.register('sortedPosts', sortedPosts);
 hexo.extend.helper.register('groupByYear', groupByYear);
 hexo.extend.helper.register('pad2', pad2);
 
-/* Lazily load post images, open external links in a new tab. */
+/* Lazily load post images (when lazyload.enable), open external links in a new tab. */
 hexo.extend.filter.register('after_post_render', function (data) {
   if (!data || !data.content) return data;
-  data.content = data.content
-    .replace(/<img(?![^>]*\bloading=)/gi, '<img loading="lazy" decoding="async"')
-    .replace(/<a href="(https?:\/\/[^"]+)"(?![^>]*\btarget=)/gi, '<a href="$1" target="_blank" rel="noopener noreferrer"');
+  const cfg = (hexo.theme && hexo.theme.config) || {};
+  const lazy = !(cfg.lazyload && cfg.lazyload.enable === false);
+  if (lazy) {
+    data.content = data.content.replace(/<img(?![^>]*\bloading=)/gi, '<img loading="lazy" decoding="async"');
+  }
+  data.content = data.content.replace(/<a href="(https?:\/\/[^"]+)"(?![^>]*\btarget=)/gi, '<a href="$1" target="_blank" rel="noopener noreferrer"');
   return data;
 });

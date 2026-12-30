@@ -1,31 +1,42 @@
 <%
-  const brand = theme.brand || {};
-  const social = theme.social || {};
+  const info = theme.base_info || {};
+  const fsCfg = theme.first_screen || {};
+  const social = theme.social_contact || {};
   const menu = theme.menu || {};
+  const footerCfg = theme.footer || {};
+  const rssEnabled = theme.rss ? theme.rss.enable !== false : true;
   const cats = (site.categories && site.categories.toArray ? site.categories.toArray() : [])
     .sort((a, b) => b.length - a.length)
     .slice(0, 6);
   const year = new Date().getFullYear();
-  const since = brand.since || year;
+  const since = info.since || year;
+  const brandName = info.name || info.author || config.author || 'Blog';
+  const brandSuffix = info.suffix === undefined ? 'blog' : info.suffix;
+  const brandMark = info.mark || String(brandName).charAt(0).toUpperCase();
+  const records = footerCfg.record && footerCfg.record.enable && Array.isArray(footerCfg.record.list) ? footerCfg.record.list.filter((r) => r && r.code) : [];
 %>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand" href="<%= url_for('/') %>">
-        <span class="brand-mark"><%= brand.mark || 'S' %></span>
-        <span class="brand-text"><%= brand.name || config.author %><span class="brand-dot">.</span><span class="brand-suffix"><%= brand.suffix || 'blog' %></span></span>
+        <% if (info.logo) { %>
+        <img class="brand-logo" src="<%= url_for(info.logo) %>" alt="">
+        <% } else { %>
+        <span class="brand-mark"><%= brandMark %></span>
+        <% } %>
+        <span class="brand-text"><%= brandName %><% if (brandSuffix) { %><span class="brand-dot">.</span><span class="brand-suffix"><%= brandSuffix %></span><% } %></span>
       </a>
-      <p class="footer-tagline"><%= theme.hero && theme.hero.tagline ? theme.hero.tagline : '' %></p>
+      <p class="footer-tagline"><%= fsCfg.tagline || '' %></p>
       <div class="footer-social">
         <% if (social.github) { %><a class="social-btn" href="<%= social.github %>" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg></a><% } %>
         <% if (social.email) { %><a class="social-btn" href="mailto:<%= social.email %>" aria-label="Email"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg></a><% } %>
-        <% if (social.rss) { %><a class="social-btn" href="<%= url_for(social.rss) %>" aria-label="RSS"><svg width="18" height="18" aria-hidden="true"><use href="#i-rss"/></svg></a><% } %>
+        <% if (rssEnabled && social.rss) { %><a class="social-btn" href="<%= url_for(social.rss) %>" aria-label="RSS"><svg width="18" height="18" aria-hidden="true"><use href="#i-rss"/></svg></a><% } %>
       </div>
     </div>
 
     <div class="footer-col">
       <h4>导航</h4>
-      <% Object.keys(menu).forEach((key) => { const item = menu[key]; %>
+      <% Object.keys(menu).forEach((key) => { const item = menu[key] || {}; %>
         <a href="<%= url_for(item.path) %>"><%= item.label %></a>
       <% }) %>
     </div>
@@ -39,7 +50,11 @@
   </div>
 
   <div class="container footer-bottom">
-    <span>© <%= since %>–<%= year %> <%= config.author %>. All rights reserved.</span>
+    <span>© <%= since %>–<%= year %> <%= info.author || config.author %>. All rights reserved.
+      <% records.forEach(function (r) { %>
+      · <% if (r.link) { %><a href="<%= r.link %>" target="_blank" rel="noopener"><%= r.code %></a><% } else { %><%= r.code %><% } %>
+      <% }) %>
+    </span>
     <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> · Theme <b>Apho</b></span>
   </div>
 </footer>

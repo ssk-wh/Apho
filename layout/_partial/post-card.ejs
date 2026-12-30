@@ -10,6 +10,12 @@
   const url = url_for(post.path);
   const idx = typeof index === 'number' ? index : 0;
   const cover = postCover(post);
+  const homeCfg = theme.home || {};
+  const showCategory = homeCfg.show_category !== false;
+  const showTags = homeCfg.show_tags !== false;
+  const postCfg = theme.post || {};
+  const dateFmt = postCfg.datetime_format || 'YYYY-MM-DD';
+  const cardDate = homeCfg.post_datetime === 'updated' ? (postUpdated(post) || post.date) : post.date;
 %>
 <article class="post-card<%= featured ? ' post-card--featured' : '' %> reveal" style="--hue:<%= hue %>;--d:<%= (Math.min(idx, 5) * 0.04).toFixed(2) %>s">
   <a class="card-cover<%= cover ? ' has-photo' : '' %>" href="<%= url %>" tabindex="-1" aria-hidden="true">
@@ -22,14 +28,14 @@
     <span class="cover-grid"></span>
     <span class="cover-glyph"><%= glyph %></span>
     <% } %>
-    <span class="cover-cat"><%= catName %></span>
+    <% if (showCategory) { %><span class="cover-cat"><%= catName %></span><% } %>
     <span class="cover-index"><%= pad2(idx + 1) %></span>
   </a>
   <div class="card-body">
     <div class="card-meta">
       <span class="meta-item">
         <svg width="14" height="14" aria-hidden="true"><use href="#i-calendar"/></svg>
-        <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <time datetime="<%= date_xml(cardDate) %>"><%= date(cardDate, dateFmt) %></time>
       </span>
       <span class="meta-dot"></span>
       <span class="meta-item">
@@ -42,9 +48,9 @@
     <% if (excerpt) { %><p class="card-excerpt"><%= excerpt %></p><% } %>
     <div class="card-foot">
       <div class="tag-list">
-        <% tags.slice(0, featured ? 4 : 3).forEach((tag) => { %>
+        <% if (showTags) { tags.slice(0, featured ? 4 : 3).forEach((tag) => { %>
           <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
-        <% }) %>
+        <% }) } %>
       </div>
       <span class="card-arrow" aria-hidden="true">
         <svg width="16" height="16"><use href="#i-arrow-right"/></svg>

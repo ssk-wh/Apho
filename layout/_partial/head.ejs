@@ -1,8 +1,11 @@
 <%
-  const siteTitle = config.title;
+  const info = theme.base_info || {};
+  const fsCfg = theme.first_screen || {};
+  const siteTitle = info.title || config.title;
+  const siteAuthor = info.author || config.author;
   let docTitle = siteTitle;
   if (is_home()) {
-    docTitle = siteTitle + ' · ' + (theme.hero && theme.hero.tagline ? theme.hero.tagline : 'Blog');
+    docTitle = siteTitle + ' · ' + (fsCfg.tagline || 'Blog');
   } else if (is_post()) {
     docTitle = page.title + ' · ' + siteTitle;
   } else if (is_tag()) {
@@ -17,10 +20,13 @@
   }
   let desc = page.description || '';
   if (!desc && is_post()) desc = postExcerpt(page, 140);
-  if (!desc) desc = (theme.hero && theme.hero.tagline ? theme.hero.tagline + ' · ' : '') + siteTitle;
+  if (!desc) desc = (fsCfg.tagline ? fsCfg.tagline + ' · ' : '') + siteTitle;
   const canonical = full_url_for(page.path || '');
-  const logo = url_for('/images/logo.svg');
-  const cssHref = url_for('/css/style.css') + '?v=1.1.0';
+  const favicon = info.favicon ? url_for(info.favicon) : url_for('/images/logo.svg');
+  const cssHref = url_for('/css/style.css') + '?v=1.2.0';
+  const rssEnabled = theme.rss ? theme.rss.enable !== false : true;
+  const injectCfg = theme.inject || {};
+  const injectCss = injectCfg.enable ? (injectCfg.css || []).filter(Boolean) : [];
 %>
 <head>
   <meta charset="utf-8">
@@ -28,7 +34,7 @@
   <meta name="theme-color" content="#07080d">
   <title><%= docTitle %></title>
   <meta name="description" content="<%= desc %>">
-  <meta name="author" content="<%= config.author %>">
+  <meta name="author" content="<%= siteAuthor %>">
   <% if (config.keywords) { %><meta name="keywords" content="<%= config.keywords %>"><% } %>
   <link rel="canonical" href="<%= canonical %>">
   <meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
@@ -37,10 +43,15 @@
   <meta property="og:url" content="<%= canonical %>">
   <meta property="og:site_name" content="<%= siteTitle %>">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="<%= logo %>" type="image/svg+xml">
+  <link rel="icon" href="<%= favicon %>">
+  <% if (rssEnabled) { %>
   <link rel="alternate" href="<%= url_for('/atom.xml') %>" title="<%= siteTitle %>" type="application/atom+xml">
+  <% } %>
   <link rel="preload" as="style" href="<%= cssHref %>">
   <link rel="stylesheet" href="<%= cssHref %>">
+  <% injectCss.forEach(function (href) { %>
+  <link rel="stylesheet" href="<%= url_for(href) %>">
+  <% }) %>
   <script>
     (function () {
       var d = document.documentElement;

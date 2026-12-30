@@ -4,7 +4,7 @@
  * Apho generators:
  * 1. `index` — homepage pagination where page 1 = pinned featured post + N grid cards
  *    (N = index_generator.per_page, default 12, recommended multiples of 3);
- *    page 2+ = N grid cards. This keeps the 3-column grid rows full on every page.
+ *    page 2+ = N grid cards. When first_screen.enable is false, no featured split.
  * 2. `apho-posts` — /apho-posts.json metadata for client-side page-size switching
  *    (12 / 24 / 36 / 48 posts per page).
  */
@@ -13,11 +13,27 @@ function helper(name) {
   return hexo.extend.helper.get(name);
 }
 
+function themeConfig() {
+  return (hexo.theme && hexo.theme.config) || {};
+}
+
 function getPerPage() {
   const cfg = hexo.config || {};
   const ig = cfg.index_generator || {};
   const n = Number(ig.per_page);
   return n > 0 ? n : 12;
+}
+
+function firstScreenEnabled() {
+  const fsCfg = themeConfig().first_screen || {};
+  return fsCfg.enable !== false;
+}
+
+function getPageSizeOptions() {
+  const homeCfg = themeConfig().home || {};
+  const configured = Array.isArray(homeCfg.per_page_options) ? homeCfg.per_page_options : [12, 24, 36, 48];
+  const options = configured.map(Number).filter((n) => n >= 3 && n % 3 === 0);
+  return options.length ? options : [12, 24, 36, 48];
 }
 
 function urlOf(path) {
@@ -29,29 +45,44 @@ function pad2(n) {
   return String(n).padStart(2, '0');
 }
 
-function formatDate(d) {
-  const dt = new Date(d);
-  return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+function formatDate(input, fmt) {
+  const d = input instanceof Date ? input : new Date(input);
+  const pattern = fmt || 'YYYY-MM-DD';
+  return pattern
+    .replace(/YYYY/g, String(d.getFullYear()))
+    .replace(/MM/g, pad2(d.getMonth() + 1))
+    .replace(/DD/g, pad2(d.getDate()))
+    .replace(/HH/g, pad2(d.getHours()))
+    .replace(/mm/g, pad2(d.getMinutes()))
+    .replace(/ss/g, pad2(d.getSeconds()));
+}
+
+function cardDateOf(post) {
+  const homeCfg = themeConfig().home || {};
+  if (homeCfg.post_datetime === 'updated') {
+    const fn = helper('postUpdated');
+    return (fn ? fn(post) : null) || post.date;
+  }
+  return post.date;
 }
 
 function toCard(post) {
-  const sortedPosts = helper('sortedPosts');
   const postCover = helper('postCover');
   const postExcerpt = helper('postExcerpt');
   const calcReadTime = helper('calcReadTime');
   const catHue = helper('catHue');
-  void sortedPosts; // keep helper lookup explicit even though this function only reads a single post
+  const postCfg = themeConfig().post || {};
 
   const cats = post.categories && post.categories.toArray ? post.categories.toArray() : [];
   const cat = cats.length ? cats[0] : null;
   const catName = cat ? cat.name : '随笔';
   const tags = post.tags && post.tags.toArray ? post.tags.toArray() : [];
-  const d = new Date(post.date);
+  const cardDate = cardDateOf(post);
   return {
     title: post.title,
     url: urlOf(post.path),
-    dateText: formatDate(d),
-    dateXml: d.toISOString(),
+    dateText: formatDate(cardDate, postCfg.datetime_format || 'YYYY-MM-DD'),
+    dateXml: new Date(cardDate).toISOString(),
     readTime: calcReadTime(post),
     catName: catName,
     catPath: cat ? urlOf(cat.path) : null,
@@ -70,7 +101,8 @@ hexo.extend.generator.register('index', function (locals) {
   const sortedPosts = helper('sortedPosts');
   const perPage = getPerPage();
   const all = sortedPosts(locals.posts);
-  const featured = all.length ? all[0] : null;
+  const useFeatured = firstScreenEnabled() && all.length > 0;
+  const featured = useFeatured ? all[0] : null;
   const grid = featured ? all.slice(1) : all;
   const totalPages = Math.max(1, Math.ceil(grid.length / perPage));
   const urlPath = (n) => (n > 1 ? 'page/' + n + '/' : '');
@@ -78,7 +110,7 @@ hexo.extend.generator.register('index', function (locals) {
 
   for (let i = 1; i <= totalPages; i++) {
     const pageGrid = grid.slice((i - 1) * perPage, i * perPage);
-    const posts = i === 1 ? (featured ? [featured].concat(pageGrid) : pageGrid) : pageGrid;
+    const posts = i === 1 && featured ? [featured].concat(pageGrid) : pageGrid;
     routes.push({
       path: urlPath(i),
       layout: ['index'],
@@ -105,14 +137,17 @@ hexo.extend.generator.register('apho-posts', function (locals) {
   const sortedPosts = helper('sortedPosts');
   const perPage = getPerPage();
   const all = sortedPosts(locals.posts);
-  const featured = all.length ? all[0] : null;
+  const useFeatured = firstScreenEnabled() && all.length > 0;
+  const featured = useFeatured ? all[0] : null;
   const grid = featured ? all.slice(1) : all;
-  const themeHome = (hexo.theme && hexo.theme.config && hexo.theme.config.home) || {};
-  const configured = Array.isArray(themeHome.per_page_options) ? themeHome.per_page_options : [12, 24, 36, 48];
-  const options = configured.map(Number).filter((n) => n >= 3 && n % 3 === 0);
+  const homeCfg = themeConfig().home || {};
   const payload = {
     perPage: perPage,
-    options: options.length ? options : [12, 24, 36, 48],
+    options: getPageSizeOptions(),
+    settings: {
+      showCategory: homeCfg.show_category !== false,
+      showTags: homeCfg.show_tags !== false
+    },
     featured: featured ? toCard(featured) : null,
     posts: grid.map(toCard)
   };

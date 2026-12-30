@@ -1,24 +1,22 @@
 # ============================================================
-# Theme Apho
-# Apho (Apple + HarmonyOS inspired) — a fast, modern, editorial-style Hexo theme (zero external CSS/JS).
+# Apho 主题配置（Apple + HarmonyOS 风格）
+# 推荐在博客根目录新建 `_config.apho.yml` 覆盖本文件，升级主题不丢配置。
+# 参考 hexo-theme-keep 的配置结构，只保留 Apho 实际生效的配置项。
 # ============================================================
 
-# Brand & copy
-brand:
-  mark: S                    # Single letter in the logo mark
-  name: ssk-wh               # Header brand text
-  suffix: blog               # Header brand suffix
-  since: 2020                # Footer copyright start year
+# ---------------- 基础信息 ----------------
+base_info:
+  title: "[Your Blog]"            # 站点标题，留空使用站点 _config.yml 的 title
+  author: "[your name]"           # 作者，留空使用站点 _config.yml 的 author
+  avatar: ""                   # 关于页头像（图片路径）；留空用字母品牌标
+  logo: ""                     # 页头 logo 图片（图片路径）；留空用字母品牌标
+  favicon: /images/logo.svg    # 站点图标
+  mark: S                      # 字母品牌标中的单字母
+  name: "[your name]"             # 品牌名主体（示例信息，使用前请改成自己的名字），留空使用 author
+  suffix: blog                 # 品牌名灰色后缀
+  since: 2020                  # 版权起始年份
 
-hero:
-  badge: "HELLO, I'M SSK-WH"
-  title: "持续记录，"              # 主标题第一行
-  title_accent: "保持热爱。"        # 主标题第二行（渐变）
-  tagline: "Keep writing and Keep loving."
-  description: "Linux · C++ · Qt · 系统与工具笔记"  # 内容定位说明，可留空
-  announcement: "世界辣么大，我先去看看啦 ..."
-
-# Navigation (Chinese label + small English caption)
+# ---------------- 导航菜单（顺序即展示顺序） ----------------
 menu:
   home:
     label: 首页
@@ -45,27 +43,81 @@ menu:
     en: About
     path: /about/
 
-social:
-  github: https://github.com/ssk-wh
-  email: juchengshi@gmail.com
+# ---------------- 首页首屏 ----------------
+first_screen:
+  enable: true                 # 关闭后首页不显示 hero 首屏
+  badge: "HELLO, WORLD"        # 顶部小徽章文案（示例信息）
+  title: "持续记录，"           # 主标题第一行
+  title_accent: "保持热爱。"    # 主标题第二行（渐变强调）
+  description: ""              # 内容定位说明（可留空）
+  tagline: "Keep writing and Keep loving."
+  announcement: ""             # 公告/个性签名（可留空）
+
+# ---------------- 社交链接（留空则不显示） ----------------
+social_contact:
+  github: ""
+  email: ""
   rss: /atom.xml
 
-# Comments (Waline, loaded lazily on demand)
-comments:
-  enable: true
-  provider: waline
-  waline:
-    server_url: https://waline-comment-bbfehgah2-ssk-wh.vercel.app/
-    reaction: true
-    version: "3"
+# ---------------- 滚动行为 ----------------
+scroll:
+  progress_bar: true           # 文章页顶部阅读进度条
 
-# Search (requires hexo-generator-searchdb with search.path: search.json)
-search:
+# ---------------- 首页文章列表 ----------------
+home:
+  per_page_options: [12, 24, 36, 48]  # 列表底部每页条数选项（建议 3 的倍数）
+  show_stats: true             # hero 统计卡（文章/分类/标签/起始年）
+  show_category: true          # 封面左上角显示分类
+  show_tags: true              # 卡片底部显示标签
+  post_datetime: created       # 卡片日期：created（发布日期）| updated（最后修改时间）
+
+# ---------------- 文章页 ----------------
+post:
+  word_count:
+    wordcount: true            # 显示字数
+    min2read: true             # 显示预计阅读时长
+  datetime_format: YYYY-MM-DD  # 文章日期显示格式
+
+# ---------------- 文章目录 ----------------
+toc:
+  enable: true                 # 文章目录（front-matter `toc: false` 可单篇关闭）
+  number: false                # 目录项前加序号
+
+# ---------------- 代码块 ----------------
+code_block:
+  tools:
+    enable: true               # 显示语言标签与「复制代码」按钮
+
+# ---------------- 本地搜索（需 hexo-generator-searchdb） ----------------
+local_search:
   enable: true
   path: /search.json
 
-# Home page
-home:
-  # Page-size options shown at the bottom of the post list (multiples of 3 recommended).
-  per_page_options: [12, 24, 36, 48]
-  show_stats: true
+# ---------------- 评论（目前支持 Waline，懒加载） ----------------
+comment:
+  enable: false
+  use: waline
+  waline:
+    server_url: ""
+    reaction: true
+    version: "3"
+
+# ---------------- RSS（需 hexo-generator-feed） ----------------
+rss:
+  enable: true
+
+# ---------------- 图片懒加载 ----------------
+lazyload:
+  enable: true
+
+# ---------------- 页脚 ----------------
+footer:
+  record:
+    enable: false              # 是否显示备案信息
+    list: []                   # 例：- code: 皖ICP备xxxx号  link: https://beian.miit.gov.cn
+
+# ---------------- 自定义注入 ----------------
+inject:
+  enable: false                # true 时把 css / js 列表注入页面
+  css: []                      # 例：- /css/custom.css
+  js: []                       # 例：- /js/custom.js

@@ -1,24 +1,32 @@
 <%
+  const info = theme.base_info || {};
   const currentPath = is_home() ? '/' : '/' + String(page.path || '').replace(/index\.html$/, '');
   const menu = theme.menu || {};
   const isActive = (p) => (p === '/' ? is_home() : currentPath.indexOf(p) === 0);
-  const brand = theme.brand || {};
+  const brandName = info.name || info.author || config.author || 'Blog';
+  const brandSuffix = info.suffix === undefined ? 'blog' : info.suffix;
+  const brandMark = info.mark || String(brandName).charAt(0).toUpperCase();
+  const searchEnabled = theme.local_search ? theme.local_search.enable !== false : true;
 %>
 <header class="site-header" id="site-header">
   <div class="container header-inner">
-    <a class="brand" href="<%= url_for('/') %>" aria-label="<%= config.title %>">
-      <span class="brand-mark"><%= brand.mark || 'S' %></span>
-      <span class="brand-text"><%= brand.name || config.author %><span class="brand-dot">.</span><span class="brand-suffix"><%= brand.suffix || 'blog' %></span></span>
+    <a class="brand" href="<%= url_for('/') %>" aria-label="<%= info.title || config.title %>">
+      <% if (info.logo) { %>
+      <img class="brand-logo" src="<%= url_for(info.logo) %>" alt="">
+      <% } else { %>
+      <span class="brand-mark"><%= brandMark %></span>
+      <% } %>
+      <span class="brand-text"><%= brandName %><% if (brandSuffix) { %><span class="brand-dot">.</span><span class="brand-suffix"><%= brandSuffix %></span><% } %></span>
     </a>
 
     <nav class="nav-desktop" aria-label="主导航">
-      <% Object.keys(menu).forEach((key) => { const item = menu[key]; %>
+      <% Object.keys(menu).forEach((key) => { const item = menu[key] || {}; %>
         <a class="nav-link<%= isActive(item.path) ? ' is-active' : '' %>" href="<%= url_for(item.path) %>"<%- isActive(item.path) ? ' aria-current="page"' : '' %>><%= item.label %></a>
       <% }) %>
     </nav>
 
     <div class="header-actions">
-      <% if (theme.search && theme.search.enable) { %>
+      <% if (searchEnabled) { %>
       <button class="icon-btn search-btn" id="search-open" type="button" aria-label="搜索文章" title="搜索文章 (/)">
         <svg width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg>
         <kbd class="kbd-hint">/</kbd>
@@ -37,7 +45,7 @@
 
   <div class="mobile-nav" id="mobile-nav">
     <nav class="container mobile-nav-inner" aria-label="移动端导航">
-      <% Object.keys(menu).forEach((key) => { const item = menu[key]; %>
+      <% Object.keys(menu).forEach((key) => { const item = menu[key] || {}; %>
         <a class="mobile-link<%= isActive(item.path) ? ' is-active' : '' %>" href="<%= url_for(item.path) %>">
           <span><%= item.label %></span>
           <small><%= item.en || '' %></small>

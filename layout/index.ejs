@@ -1,13 +1,13 @@
 <%
   const posts = sortedPosts(page.posts);
-  const hero = theme.hero || {};
-  const showHero = is_home() && !page.prev;
+  const fsCfg = theme.first_screen || {};
+  const info = theme.base_info || {};
+  const showHero = is_home() && !page.prev && fsCfg.enable !== false;
   const totalPosts = site.posts.length;
   const totalCats = site.categories.length;
   const totalTags = site.tags.length;
-  const since = (theme.brand && theme.brand.since) || 2020;
-  const brand = theme.brand || {};
-  const social = theme.social || {};
+  const since = info.since || 2020;
+  const social = theme.social_contact || {};
 
   // 首页 hero 右侧：置顶权重（sticky 数值）最高的一篇；权重相同取日期更新者；无置顶回退最新一篇
   const pinnedTop = posts.filter((p) => p.sticky).sort((a, b) => (Number(b.sticky) - Number(a.sticky)) || (new Date(b.date) - new Date(a.date)));
@@ -46,15 +46,15 @@
   </div>
   <div class="container hero-inner">
     <div class="hero-copy">
-      <p class="hero-badge"><span class="pulse-dot"></span><%= hero.badge || "HELLO, I'M " + config.author %><span class="badge-sep">/</span>SINCE <%= since %></p>
+      <p class="hero-badge"><span class="pulse-dot"></span><%= fsCfg.badge || "HELLO, WORLD" %><span class="badge-sep">/</span>SINCE <%= since %></p>
       <h1 class="hero-title">
-        <span class="hero-line"><%= hero.title || '持续记录，' %></span>
-        <span class="hero-line grad-text"><%= hero.title_accent || '保持热爱。' %></span>
+        <span class="hero-line"><%= fsCfg.title || '持续记录，' %></span>
+        <span class="hero-line grad-text"><%= fsCfg.title_accent || '保持热爱。' %></span>
       </h1>
       <p class="hero-sub">
-        <% if (hero.tagline) { %><span class="hero-tagline"><%= hero.tagline %></span><% } %>
-        <% if (hero.description) { %><span class="hero-desc"><%= hero.description %></span><% } %>
-        <% if (hero.announcement) { %><span class="hero-announce"><%= hero.announcement %></span><% } %>
+        <% if (fsCfg.tagline) { %><span class="hero-tagline"><%= fsCfg.tagline %></span><% } %>
+        <% if (fsCfg.description) { %><span class="hero-desc"><%= fsCfg.description %></span><% } %>
+        <% if (fsCfg.announcement) { %><span class="hero-announce"><%= fsCfg.announcement %></span><% } %>
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#latest">

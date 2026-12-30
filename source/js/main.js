@@ -125,7 +125,8 @@
     return ok;
   }
 
-  $$('.post-body figure.highlight').forEach(function (fig) {
+  var codeToolsEnabled = doc.body.getAttribute('data-code-tools') !== 'false';
+  if (codeToolsEnabled) $$('.post-body figure.highlight').forEach(function (fig) {
     if (fig.querySelector('.code-head')) return;
     var lang = Array.prototype.slice.call(fig.classList).filter(function (c) { return c !== 'highlight'; })[0] || 'code';
     var head = doc.createElement('div');
@@ -445,16 +446,19 @@
     };
 
     var clientCardHtml = function (p, idx) {
-      var tags = (p.tags || []).map(function (t) {
+      var settings = (listData && listData.settings) || {};
+      var showCategory = settings.showCategory !== false;
+      var showTags = settings.showTags !== false;
+      var tags = showTags ? (p.tags || []).map(function (t) {
         return '<a class="tag" href="' + escHtml(t.url) + '">#' + escHtml(t.name) + '</a>';
-      }).join('');
+      }).join('') : '';
       var cover = p.cover
         ? '<img class="cover-photo" src="' + escHtml(p.cover) + '" alt="" loading="lazy" decoding="async"><span class="cover-grid"></span><span class="cover-orb"></span>'
         : '<span class="cover-orb"></span><span class="cover-grid"></span><span class="cover-glyph">' + escHtml(p.glyph || '·') + '</span>';
       return '<article class="post-card reveal is-visible" style="--hue:' + p.hue + '">' +
         '<a class="card-cover' + (p.cover ? ' has-photo' : '') + '" href="' + escHtml(p.url) + '" tabindex="-1" aria-hidden="true">' +
         cover +
-        '<span class="cover-cat">' + escHtml(p.catName) + '</span>' +
+        (showCategory ? '<span class="cover-cat">' + escHtml(p.catName) + '</span>' : '') +
         '<span class="cover-index">' + pad2(idx + 1) + '</span>' +
         '</a>' +
         '<div class="card-body">' +
