@@ -13,14 +13,15 @@
   const brandName = info.name || info.author || config.author || 'Blog';
   const brandSuffix = info.suffix === undefined ? 'blog' : info.suffix;
   const brandMark = info.mark || String(brandName).charAt(0).toUpperCase();
+  const brandImg = info.logo || info.avatar;
   const records = footerCfg.record && footerCfg.record.enable && Array.isArray(footerCfg.record.list) ? footerCfg.record.list.filter((r) => r && r.code) : [];
 %>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand" href="<%= url_for('/') %>">
-        <% if (info.logo) { %>
-        <img class="brand-logo" src="<%= url_for(info.logo) %>" alt="">
+        <% if (brandImg) { %>
+        <img class="brand-logo" src="<%= url_for(brandImg) %>" alt="">
         <% } else { %>
         <span class="brand-mark"><%= brandMark %></span>
         <% } %>
@@ -35,14 +36,14 @@
     </div>
 
     <div class="footer-col">
-      <h4>导航</h4>
+      <h4><%= __('footer.nav') %></h4>
       <% Object.keys(menu).forEach((key) => { const item = menu[key] || {}; %>
-        <a href="<%= url_for(item.path) %>"><%= item.label %></a>
+        <a href="<%= url_for(item.path) %>"><%= item.label || __('menu.' + key) %></a>
       <% }) %>
     </div>
 
     <div class="footer-col">
-      <h4>热门分类</h4>
+      <h4><%= __('footer.hot_categories') %></h4>
       <% cats.forEach((cat) => { %>
         <a href="<%= url_for(cat.path) %>"><%= cat.name %><span class="footer-count"><%= cat.length %></span></a>
       <% }) %>

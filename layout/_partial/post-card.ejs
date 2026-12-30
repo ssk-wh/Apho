@@ -1,7 +1,7 @@
 <%
   const cats = post.categories && post.categories.toArray ? post.categories.toArray() : [];
   const cat = cats.length ? cats[0] : null;
-  const catName = cat ? cat.name : '随笔';
+  const catName = cat ? cat.name : __('common.uncategorized');
   const hue = catHue(catName);
   const tags = post.tags && post.tags.toArray ? post.tags.toArray() : [];
   const rt = calcReadTime(post);
@@ -40,9 +40,9 @@
       <span class="meta-dot"></span>
       <span class="meta-item">
         <svg width="14" height="14" aria-hidden="true"><use href="#i-clock"/></svg>
-        <%= rt %> 分钟阅读
+        <%= __('post.minute_read', rt) %>
       </span>
-      <% if (post.sticky) { %><span class="pin-badge">置顶</span><% } %>
+      <% if (post.sticky) { %><span class="pin-badge"><%= __('post.pinned') %></span><% } %>
     </div>
     <h3 class="card-title"><a href="<%= url %>"><%= post.title %></a></h3>
     <% if (excerpt) { %><p class="card-excerpt"><%= excerpt %></p><% } %>

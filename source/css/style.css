@@ -788,6 +788,14 @@ html:not(.js) .per-page-bar { display: none; }
 .highlight .deletion { color: #ff5370; }
 .highlight .emphasis { font-style: italic; }
 .highlight .strong { font-weight: 700; }
+/* Neutralize global component classes (.tag badges, .section layout) that collide with highlight token classes */
+.post-body figure.highlight .code span.tag,
+.post-body figure.highlight .code span.section {
+  display: inline; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+  font-size: inherit; line-height: inherit; letter-spacing: normal; vertical-align: baseline; transition: none;
+}
+.post-body figure.highlight .code span.tag { font-weight: inherit; }
+.post-body figure.highlight .code span.tag:hover { background: transparent; border-color: transparent; }
 
 /* Post footer */
 .post-footer { margin-top: 30px; }

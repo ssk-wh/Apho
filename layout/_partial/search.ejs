@@ -4,21 +4,21 @@
   const searchPath = url_for(searchCfg.path || '/search.json');
 %>
 <% if (searchEnabled) { %>
-<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="站内搜索" aria-hidden="true" data-search-path="<%= searchPath %>">
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="<%= __('search.dialog') %>" aria-hidden="true" data-search-path="<%= searchPath %>">
   <div class="search-backdrop" data-search-close></div>
   <div class="search-panel">
     <div class="search-bar">
       <svg width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg>
-      <input id="search-input" type="search" placeholder="搜索文章标题、标签或内容…" autocomplete="off" spellcheck="false" aria-label="搜索关键词" aria-controls="search-results" aria-expanded="false" role="combobox" aria-autocomplete="list">
-      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><kbd>Esc</kbd></button>
+      <input id="search-input" type="search" placeholder="<%= __('search.placeholder') %>" autocomplete="off" spellcheck="false" aria-label="<%= __('search.input_label') %>" aria-controls="search-results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+      <button class="search-close" type="button" data-search-close aria-label="<%= __('search.close') %>"><kbd>Esc</kbd></button>
     </div>
-    <div class="search-results" id="search-results" role="listbox" aria-label="搜索结果" aria-live="polite">
-      <div class="search-tip" id="search-tip">输入关键词开始搜索</div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="<%= __('search.results') %>" aria-live="polite">
+      <div class="search-tip" id="search-tip"><%= __('search.tip') %></div>
     </div>
     <div class="search-foot">
-      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
-      <span><kbd>Enter</kbd> 打开</span>
-      <span><kbd>Esc</kbd> 关闭</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> <%= __('search.hint_select') %></span>
+      <span><kbd>Enter</kbd> <%= __('search.hint_open') %></span>
+      <span><kbd>Esc</kbd> <%= __('search.hint_close') %></span>
     </div>
   </div>
 </div>

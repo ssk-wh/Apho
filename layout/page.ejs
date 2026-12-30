@@ -10,7 +10,12 @@
   const rssEnabled = theme.rss ? theme.rss.enable !== false : true;
   const siteAuthor = info.author || config.author;
   const avatarMark = info.mark || String(info.name || siteAuthor || 'S').charAt(0).toUpperCase();
-  const labelMap = { tags: '标签', categories: '分类', links: '友链', about: '关于' };
+  const labelMap = {
+    tags: __('page.title_tags'),
+    categories: __('page.title_categories'),
+    links: __('page.title_links'),
+    about: __('page.title_about')
+  };
   const displayTitle = labelMap[key] || page.title || '';
 %>
 <header class="page-hero">
@@ -22,14 +27,14 @@
   <div class="container page-hero-inner">
     <p class="eyebrow"><%= isTagsPage ? 'TAGS' : isCatsPage ? 'CATEGORIES' : isLinksPage ? 'FRIENDS' : isAboutPage ? 'ABOUT' : 'PAGE' %></p>
     <h1 class="page-title">
-      <% if (isAboutPage) { %>关于我<% } else { %><%= displayTitle %><% } %>
+      <% if (isAboutPage) { %><%= __('page.about_me') %><% } else { %><%= displayTitle %><% } %>
     </h1>
     <% if (isTagsPage) { %>
-      <p class="page-desc">共 <strong><%= site.tags.length %></strong> 个标签，按文章数量排序</p>
+      <p class="page-desc"><%- __('page.tags_desc', '<strong>' + site.tags.length + '</strong>') %></p>
     <% } else if (isCatsPage) { %>
-      <p class="page-desc">共 <strong><%= site.categories.length %></strong> 个分类</p>
+      <p class="page-desc"><%- __('page.categories_desc', '<strong>' + site.categories.length + '</strong>') %></p>
     <% } else if (isLinksPage) { %>
-      <p class="page-desc">一些值得关注的朋友与博客</p>
+      <p class="page-desc"><%= __('page.links_desc') %></p>
     <% } %>
   </div>
 </header>
@@ -62,7 +67,7 @@
             <span class="cat-glyph" aria-hidden="true"><%= String(cat.name).trim().charAt(0).toUpperCase() %></span>
             <span class="cat-info">
               <span class="cat-name"><%= cat.name %></span>
-              <span class="cat-count"><%= cat.length %> 篇文章</span>
+              <span class="cat-count"><%= __('page.cat_count', cat.length) %></span>
             </span>
             <span class="cat-arrow"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
           </a>
@@ -88,7 +93,7 @@
         <% }) %>
       </div>
       <% } else { %>
-      <p class="empty-state">还没有添加友链。</p>
+      <p class="empty-state"><%= __('page.links_empty') %></p>
       <% } %>
 
     <% } else if (isAboutPage) { %>

@@ -17,6 +17,12 @@ function themeConfig() {
   return (hexo.theme && hexo.theme.config) || {};
 }
 
+function t(key, ...args) {
+  const i18n = hexo.theme && hexo.theme.i18n;
+  if (!i18n) return key;
+  return i18n.__(i18n.languages)(key, ...args);
+}
+
 function getPerPage() {
   const cfg = hexo.config || {};
   const ig = cfg.index_generator || {};
@@ -75,7 +81,7 @@ function toCard(post) {
 
   const cats = post.categories && post.categories.toArray ? post.categories.toArray() : [];
   const cat = cats.length ? cats[0] : null;
-  const catName = cat ? cat.name : '随笔';
+  const catName = cat ? cat.name : t('common.uncategorized');
   const tags = post.tags && post.tags.toArray ? post.tags.toArray() : [];
   const cardDate = cardDateOf(post);
   return {

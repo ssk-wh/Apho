@@ -11,7 +11,7 @@
   <div class="container page-hero-inner">
     <p class="eyebrow">TAG</p>
     <h1 class="page-title"><span class="title-hash">#</span><%= page.tag %></h1>
-    <p class="page-desc">共 <strong><%= posts.length %></strong> 篇相关文章</p>
+    <p class="page-desc"><%- __('tag.total', '<strong>' + posts.length + '</strong>') %></p>
   </div>
 </header>
 

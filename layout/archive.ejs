@@ -10,21 +10,21 @@
   </div>
   <div class="container page-hero-inner">
     <p class="eyebrow">ARCHIVE</p>
-    <h1 class="page-title">文章归档</h1>
-    <p class="page-desc">共 <strong><%= total %></strong> 篇文章 · 按时间倒序排列</p>
+    <h1 class="page-title"><%= __('archive.title') %></h1>
+    <p class="page-desc"><%- __('archive.total', '<strong>' + total + '</strong>') %></p>
   </div>
 </header>
 
 <section class="section section-tight">
   <div class="container narrow">
     <% if (!groups.length) { %>
-      <p class="empty-state">还没有文章。</p>
+      <p class="empty-state"><%= __('archive.empty') %></p>
     <% } %>
     <% groups.forEach((group) => { %>
     <div class="archive-group reveal">
       <div class="archive-year">
         <span class="year-num"><%= group.year %></span>
-        <span class="year-count"><%= group.posts.length %> 篇</span>
+        <span class="year-count"><%= __('archive.year_count', group.posts.length) %></span>
       </div>
       <ul class="archive-list">
         <% group.posts.forEach((post) => {

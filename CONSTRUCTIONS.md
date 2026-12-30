@@ -82,26 +82,28 @@ hexo new page links
 | --- | --- | --- |
 | `title` | `"[Your Blog]"` | 站点标题（页面 `<title>`、OG）；留空使用站点 `_config.yml` 的 `title` |
 | `author` | `"[your name]"` | 作者（页脚版权、关于页）；留空使用站点 `_config.yml` 的 `author` |
-| `avatar` | `""` | 关于页头像图片路径（如 `/images/avatar.png`）；留空显示字母品牌标 |
-| `logo` | `""` | 页头 logo 图片路径；留空显示字母品牌标 |
+| `avatar` | `""` | 头像图片路径（如 `/images/avatar.png`）：用于关于页，页头/页脚未配置 `logo` 时也显示它；留空显示字母品牌标 |
+| `logo` | `""` | 页头/页脚 logo 图片路径；留空回退 `avatar`，两者都留空显示字母品牌标 |
 | `favicon` | `/images/logo.svg` | 浏览器标签图标路径 |
-| `mark` | `S` | 字母品牌标中的单字母（无 `logo` 时生效） |
+| `mark` | `S` | 字母品牌标中的单字母（无 `logo`/`avatar` 时生效） |
 | `name` | `"[your name]"` | 页头/页脚品牌名主体（示例占位，使用前改成自己的名字） |
 | `suffix` | `blog` | 品牌名灰色后缀；留空则不显示后缀与圆点 |
 | `since` | `2020` | 页脚版权起始年份 |
 
 ### 3.2 `menu` 导航菜单
 
-对象结构 `{ label: 中文标签, en: 移动端副标题, path: 路径 }`，**键的顺序即导航展示顺序**。可增删键，常用路径：
+对象结构 `{ label: 自定义名称（可选）, en: 移动端副标题（可选）, path: 路径 }`，**键的顺序即导航展示顺序**。内置键 `home / archives / tags / categories / links / about` 会自动按站点语言显示中文或英文（无需写 `label`）；`label` 仅在需要覆盖内置翻译时填写，`en` 为移动端菜单第二行副标题。可增删键，常用路径：
 
 ```yaml
 menu:
-  home:       { label: 首页, en: Home, path: / }
-  archives:   { label: 归档, en: Archive, path: /archives/ }
-  tags:       { label: 标签, en: Tags, path: /tags/ }
-  categories: { label: 分类, en: Categories, path: /categories/ }
-  links:      { label: 友链, en: Links, path: /links/ }
-  about:      { label: 关于, en: About, path: /about/ }
+  home:       { en: Home, path: / }
+  archives:   { en: Archive, path: /archives/ }
+  tags:       { en: Tags, path: /tags/ }
+  categories: { en: Categories, path: /categories/ }
+  links:      { en: Links, path: /links/ }
+  about:      { en: About, path: /about/ }
+# 自定义菜单项（非内置键）需写 label：
+#  books:    { label: 读书, en: Books, path: /books/ }
 ```
 
 ### 3.3 `first_screen` 首页首屏
@@ -110,8 +112,8 @@ menu:
 | --- | --- | --- |
 | `enable` | `true` | 是否显示首页 hero 首屏；`false` 时首页直接显示文章卡片网格 |
 | `badge` | `"HELLO, WORLD"` | 顶部小徽章文案 |
-| `title` | `"持续记录，"` | 主标题第一行 |
-| `title_accent` | `"保持热爱。"` | 主标题第二行（渐变强调） |
+| `title` | `""` | 主标题第一行；留空使用内置文案（随站点语言切换中英文） |
+| `title_accent` | `""` | 主标题第二行（渐变强调）；留空使用内置文案 |
 | `description` | `""` | 内容定位说明，如 `"Linux · C++ · Qt · 系统与工具笔记"` |
 | `tagline` | `"Keep writing and Keep loving."` | 个人格言 |
 | `announcement` | `""` | 公告/签名，可留空 |
@@ -242,7 +244,24 @@ comments: false            # 可选：关闭本文评论
 - 列表底部可切换 `12 / 24 / 36 / 48` 篇每页（由 `home.per_page_options` 决定），无刷新重排并写入 `localStorage('apho-per-page')`；也支持 `?per=24&page=2` 直接打开。
 - 「更新于」显示的是文章文件最后一次 git 提交日期；浅克隆仓库需先 `git fetch --unshallow` 才能读取完整历史。
 
-## 5. 常见问题
+## 5. 多语言（i18n）
+
+主题内置简体中文（`zh-CN`）与英文（`en`）两套界面文案，位于 `languages/zh-CN.yml`、`languages/en.yml`；`languages/default.yml` 为英文回退（站点语言不在内置列表时使用）。
+
+在**博客根目录 `_config.yml`** 中设置站点语言即可切换：
+
+```yaml
+language: zh-CN   # 简体中文界面
+# language: en    # 英文界面
+```
+
+- 覆盖范围：模板静态文案（导航、搜索、归档/分类/标签/友链/关于页、文章页目录/上下篇/评论、分页、页脚、无障碍 aria 文案等）与客户端脚本动态生成的文案（分页切换后的卡片、搜索结果提示、代码复制按钮、主题切换按钮、Waline 加载状态等）。
+- 首页首屏 `first_screen.title` / `title_accent` 留空时使用内置双语标题；填了自定义值则始终使用自定义值。
+- 文章标题、摘要、标签等**内容本身**不会被翻译。
+- 自定义翻译：修改主题 `languages/<lang>.yml`（键结构保持一致）；如需新增语言，复制 `en.yml` 为 `languages/<code>.yml` 并翻译，再在站点 `_config.yml` 设置对应的 `language`。
+- 文案中的 `%s` 为数字占位符（如 `%s min read`），翻译时请保留。
+
+## 6. 常见问题
 
 **搜索打开为空 / 404？** 确认已安装 `hexo-generator-searchdb`，站点 `_config.yml` 的 `search.path` 为 `search.json`，重新生成后检查 `public/search.json`；`hexo server` 运行期间执行 `hexo clean/generate` 后需重启 server。
 

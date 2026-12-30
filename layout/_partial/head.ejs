@@ -9,13 +9,18 @@
   } else if (is_post()) {
     docTitle = page.title + ' · ' + siteTitle;
   } else if (is_tag()) {
-    docTitle = '标签 · ' + page.tag + ' · ' + siteTitle;
+    docTitle = __('page.title_tags') + ' · ' + page.tag + ' · ' + siteTitle;
   } else if (is_category()) {
-    docTitle = '分类 · ' + page.category + ' · ' + siteTitle;
+    docTitle = __('page.title_categories') + ' · ' + page.category + ' · ' + siteTitle;
   } else if (is_archive()) {
-    docTitle = '归档 · ' + siteTitle;
+    docTitle = __('menu.archives') + ' · ' + siteTitle;
   } else if (page.title) {
-    const labelMap = { tags: '标签', categories: '分类', links: '友链', about: '关于' };
+    const labelMap = {
+      tags: __('page.title_tags'),
+      categories: __('page.title_categories'),
+      links: __('page.title_links'),
+      about: __('page.title_about')
+    };
     docTitle = (labelMap[String(page.title).toLowerCase()] || page.title) + ' · ' + siteTitle;
   }
   let desc = page.description || '';
@@ -23,7 +28,7 @@
   if (!desc) desc = (fsCfg.tagline ? fsCfg.tagline + ' · ' : '') + siteTitle;
   const canonical = full_url_for(page.path || '');
   const favicon = info.favicon ? url_for(info.favicon) : url_for('/images/logo.svg');
-  const cssHref = url_for('/css/style.css') + '?v=1.2.0';
+  const cssHref = url_for('/css/style.css') + '?v=1.3.0';
   const rssEnabled = theme.rss ? theme.rss.enable !== false : true;
   const injectCfg = theme.inject || {};
   const injectCss = injectCfg.enable ? (injectCfg.css || []).filter(Boolean) : [];

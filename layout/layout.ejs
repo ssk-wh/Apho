@@ -6,13 +6,14 @@
   const injectJs = injectCfg.enable ? (injectCfg.js || []).filter(Boolean) : [];
   const bodyClasses = [is_home() ? 'is-home' : (is_post() ? 'is-post' : 'is-page')];
   if (scrollCfg.progress_bar === false) bodyClasses.push('no-progress');
+  const htmlLang = page.lang || (Array.isArray(config.language) ? config.language[0] : config.language) || 'en';
 %>
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="<%= htmlLang %>" data-theme="dark">
 <%- partial('_partial/head') %>
 <body class="<%= bodyClasses.join(' ') %>" data-code-tools="<%= codeTools ? 'true' : 'false' %>">
   <%- partial('_partial/icons') %>
-  <a class="skip-link" href="#main">跳到正文</a>
+  <a class="skip-link" href="#main"><%= __('site.skip_to_content') %></a>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
   <%- partial('_partial/header') %>
   <main id="main">
@@ -20,13 +21,14 @@
   </main>
   <%- partial('_partial/footer') %>
   <%- partial('_partial/search') %>
-  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">
+  <button class="to-top" id="to-top" type="button" aria-label="<%= __('site.back_to_top') %>">
     <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-up"/></svg>
   </button>
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="<%= __('site.image_preview') %>">
     <img src="" alt="">
   </div>
-  <script src="<%= url_for('/js/main.js') %>?v=1.2.0" defer></script>
+  <script>window.APHO_I18N = <%- JSON.stringify(aphoI18n()).replace(/</g, '\\u003c') %>;</script>
+  <script src="<%= url_for('/js/main.js') %>?v=1.3.0" defer></script>
   <% injectJs.forEach(function (src) { %>
   <script src="<%= url_for(src) %>"></script>
   <% }) %>

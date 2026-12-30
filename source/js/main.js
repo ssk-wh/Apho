@@ -6,12 +6,26 @@
   var $ = function (sel, root) { return (root || doc).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); };
 
+  /* ---------- i18n (strings injected by theme from languages/*.yml) ---------- */
+  var I18N = window.APHO_I18N || {};
+  function t(key, arg) {
+    var s = I18N[key];
+    if (s === undefined || s === null) return key;
+    s = String(s);
+    return arg === undefined ? s : s.replace('%s', arg);
+  }
+  function escapeText(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   /* ---------- Theme toggle ---------- */
   var themeBtn = $('#theme-toggle');
   function syncThemeButton() {
     if (!themeBtn) return;
     var isDark = html.getAttribute('data-theme') === 'dark';
-    themeBtn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+    themeBtn.setAttribute('aria-label', isDark ? t('site.theme_to_light') : t('site.theme_to_dark'));
   }
   if (themeBtn) {
     syncThemeButton();
@@ -137,7 +151,7 @@
     var btn = doc.createElement('button');
     btn.type = 'button';
     btn.className = 'code-copy';
-    btn.textContent = '复制代码';
+    btn.textContent = t('code.copy');
     head.appendChild(label);
     head.appendChild(btn);
     fig.insertBefore(head, fig.firstChild);
@@ -145,9 +159,9 @@
       var codeEl = fig.querySelector('.code pre') || fig.querySelector('pre');
       var text = codeEl ? codeEl.innerText : '';
       copyText(text).then(function (ok) {
-        btn.textContent = ok ? '已复制' : '复制失败';
+        btn.textContent = ok ? t('code.copied') : t('code.copy_failed');
         btn.classList.toggle('is-copied', ok);
-        setTimeout(function () { btn.textContent = '复制代码'; btn.classList.remove('is-copied'); }, 1800);
+        setTimeout(function () { btn.textContent = t('code.copy'); btn.classList.remove('is-copied'); }, 1800);
       });
     });
   });
@@ -216,7 +230,7 @@
     var startWaline = function () {
       if (walineStarted) return;
       walineStarted = true;
-      if (loadBtn) loadBtn.textContent = '评论区加载中…';
+      if (loadBtn) loadBtn.textContent = t('post.comments_loading');
       var version = walineMount.getAttribute('data-version') || '3';
       var base = 'https://cdn.jsdelivr.net/npm/@waline/client@v' + version + '/dist/';
       var css = doc.createElement('link');
@@ -236,7 +250,7 @@
         });
       }).catch(function (err) {
         console.error('[apho] Waline load failed:', err);
-        walineMount.innerHTML = '<p class="search-empty">评论加载失败，请稍后重试。</p>';
+        walineMount.innerHTML = '<p class="search-empty">' + escapeText(t('post.comments_failed')) + '</p>';
       });
     };
 
@@ -312,7 +326,7 @@
     var renderResults = function (list, terms) {
       activeIndex = -1;
       if (!list.length) {
-        searchResults.innerHTML = '<div class="search-empty">没有找到相关文章</div>';
+        searchResults.innerHTML = '<div class="search-empty">' + escapeText(t('search.empty')) + '</div>';
         return;
       }
       var htmlStr = list.map(function (entry) {
@@ -335,7 +349,7 @@
     var runSearch = function () {
       var q = searchInput.value.trim().toLowerCase();
       if (!q) {
-        searchResults.innerHTML = '<div class="search-tip">输入关键词开始搜索</div>';
+        searchResults.innerHTML = '<div class="search-tip">' + escapeText(t('search.tip')) + '</div>';
         return;
       }
       var terms = q.split(/\s+/).filter(Boolean);
@@ -465,8 +479,8 @@
         '<div class="card-meta">' +
         '<span class="meta-item"><svg width="14" height="14" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="' + escHtml(p.dateXml) + '">' + escHtml(p.dateText) + '</time></span>' +
         '<span class="meta-dot"></span>' +
-        '<span class="meta-item"><svg width="14" height="14" aria-hidden="true"><use href="#i-clock"/></svg>' + p.readTime + ' 分钟阅读</span>' +
-        (p.pinned ? '<span class="pin-badge">置顶</span>' : '') +
+        '<span class="meta-item"><svg width="14" height="14" aria-hidden="true"><use href="#i-clock"/></svg>' + escapeText(t('post.minute_read', p.readTime)) + '</span>' +
+        (p.pinned ? '<span class="pin-badge">' + escapeText(t('post.pinned')) + '</span>' : '') +
         '</div>' +
         '<h3 class="card-title"><a href="' + escHtml(p.url) + '">' + escHtml(p.title) + '</a></h3>' +
         (p.excerpt ? '<p class="card-excerpt">' + escHtml(p.excerpt) + '</p>' : '') +
@@ -496,12 +510,12 @@
       if (totalPages <= 1) { pagSlot.innerHTML = ''; return; }
       var cur = pageState.page;
       var prevBtn = cur > 1
-        ? '<a class="page-btn page-nav" href="' + escHtml(buildListUrl(cur - 1)) + '" data-page="' + (cur - 1) + '" rel="prev"><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>上一页</span></a>'
-        : '<span class="page-btn page-nav is-disabled" aria-disabled="true"><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>上一页</span></span>';
+        ? '<a class="page-btn page-nav" href="' + escHtml(buildListUrl(cur - 1)) + '" data-page="' + (cur - 1) + '" rel="prev"><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>' + escapeText(t('pagination.prev')) + '</span></a>'
+        : '<span class="page-btn page-nav is-disabled" aria-disabled="true"><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>' + escapeText(t('pagination.prev')) + '</span></span>';
       var nextBtn = cur < totalPages
-        ? '<a class="page-btn page-nav" href="' + escHtml(buildListUrl(cur + 1)) + '" data-page="' + (cur + 1) + '" rel="next"><span>下一页</span><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>'
-        : '<span class="page-btn page-nav is-disabled" aria-disabled="true"><span>下一页</span><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>';
-      pagSlot.innerHTML = '<nav class="pagination" aria-label="分页">' + prevBtn +
+        ? '<a class="page-btn page-nav" href="' + escHtml(buildListUrl(cur + 1)) + '" data-page="' + (cur + 1) + '" rel="next"><span>' + escapeText(t('pagination.next')) + '</span><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>'
+        : '<span class="page-btn page-nav is-disabled" aria-disabled="true"><span>' + escapeText(t('pagination.next')) + '</span><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>';
+      pagSlot.innerHTML = '<nav class="pagination" aria-label="' + escapeText(t('pagination.aria')) + '">' + prevBtn +
         '<span class="page-info"><b>' + cur + '</b><span>/</span>' + totalPages + '</span>' + nextBtn + '</nav>';
     };
 

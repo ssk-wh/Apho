@@ -18,7 +18,7 @@
   if (featuredPost) {
     const fCats = featuredPost.categories && featuredPost.categories.toArray ? featuredPost.categories.toArray() : [];
     const fCat = fCats.length ? fCats[0] : null;
-    const fCatName = fCat ? fCat.name : '随笔';
+    const fCatName = fCat ? fCat.name : __('common.uncategorized');
     const fTags = featuredPost.tags && featuredPost.tags.toArray ? featuredPost.tags.toArray() : [];
     fp = {
       url: url_for(featuredPost.path),
@@ -48,8 +48,8 @@
     <div class="hero-copy">
       <p class="hero-badge"><span class="pulse-dot"></span><%= fsCfg.badge || "HELLO, WORLD" %><span class="badge-sep">/</span>SINCE <%= since %></p>
       <h1 class="hero-title">
-        <span class="hero-line"><%= fsCfg.title || '持续记录，' %></span>
-        <span class="hero-line grad-text"><%= fsCfg.title_accent || '保持热爱。' %></span>
+        <span class="hero-line"><%= fsCfg.title || __('home.hero_title') %></span>
+        <span class="hero-line grad-text"><%= fsCfg.title_accent || __('home.hero_title_accent') %></span>
       </h1>
       <p class="hero-sub">
         <% if (fsCfg.tagline) { %><span class="hero-tagline"><%= fsCfg.tagline %></span><% } %>
@@ -58,7 +58,7 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#latest">
-          浏览文章
+          <%= __('home.browse') %>
           <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-down"/></svg>
         </a>
         <% if (social.github) { %>
@@ -70,19 +70,19 @@
       </div>
       <% if (!theme.home || theme.home.show_stats !== false) { %>
       <div class="hero-stats">
-        <div class="stat"><strong><%= totalPosts %></strong><span>篇文章</span></div>
-        <div class="stat"><strong><%= totalCats %></strong><span>个分类</span></div>
-        <div class="stat"><strong><%= totalTags %></strong><span>个标签</span></div>
-        <div class="stat"><strong><%= since %></strong><span>开始写作</span></div>
+        <div class="stat"><strong><%= totalPosts %></strong><span><%= __('home.stat_posts') %></span></div>
+        <div class="stat"><strong><%= totalCats %></strong><span><%= __('home.stat_categories') %></span></div>
+        <div class="stat"><strong><%= totalTags %></strong><span><%= __('home.stat_tags') %></span></div>
+        <div class="stat"><strong><%= since %></strong><span><%= __('home.stat_since') %></span></div>
       </div>
       <% } %>
     </div>
 
     <% if (fp) { %>
-    <aside class="hero-feature" aria-label="置顶推荐">
+    <aside class="hero-feature" aria-label="<%= __('home.pinned_recommend') %>">
       <div class="hero-feature-head">
         <span class="hero-feature-label"><svg width="13" height="13" aria-hidden="true"><use href="#i-bookmark"/></svg>PINNED</span>
-        <span class="hero-feature-sub">置顶推荐</span>
+        <span class="hero-feature-sub"><%= __('home.pinned_recommend') %></span>
       </div>
       <a class="hero-card" href="<%= fp.url %>" style="--hue:<%= fp.hue %>">
         <span class="card-cover hero-card-cover<%= fp.cover ? ' has-photo' : '' %>">
@@ -102,7 +102,7 @@
           <span class="hero-card-meta">
             <span class="meta-item"><svg width="13" height="13" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="<%= fp.dateXml %>"><%= fp.dateText %></time></span>
             <span class="meta-dot"></span>
-            <span class="meta-item"><svg width="13" height="13" aria-hidden="true"><use href="#i-clock"/></svg><%= fp.readTime %> 分钟阅读</span>
+            <span class="meta-item"><svg width="13" height="13" aria-hidden="true"><use href="#i-clock"/></svg><%= __('post.minute_read', fp.readTime) %></span>
           </span>
           <span class="hero-card-title"><%= fp.title %></span>
           <span class="hero-card-excerpt"><%= fp.excerpt %></span>
@@ -117,7 +117,7 @@
     </aside>
     <% } %>
   </div>
-  <a class="hero-scroll" href="#latest" aria-label="下方还有更多内容，点击向下浏览">
+  <a class="hero-scroll" href="#latest" aria-label="<%= __('home.hero_scroll') %>">
     <span class="hero-scroll-icon"><svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
   </a>
 </section>
@@ -128,10 +128,10 @@
     <header class="section-head reveal">
       <div>
         <p class="eyebrow"><%= showHero ? 'LATEST WRITING' : 'PAGE ' + page.current %></p>
-        <h2 class="section-title"><%= showHero ? '最新文章' : '文章列表' %></h2>
+        <h2 class="section-title"><%= showHero ? __('home.latest') : __('home.list') %></h2>
       </div>
       <a class="link-more" href="<%= url_for('/archives/') %>">
-        全部归档
+        <%= __('home.view_archives') %>
         <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"/></svg>
       </a>
     </header>
@@ -156,13 +156,13 @@
          data-home-url="<%= url_for('/') %>"
          data-default-per="<%= activePer %>"
          data-current-page="<%= page.current %>">
-      <span class="per-page-label">每页显示</span>
-      <div class="per-page-options" role="group" aria-label="每页显示文章数量">
+      <span class="per-page-label"><%= __('home.per_page_label') %></span>
+      <div class="per-page-options" role="group" aria-label="<%= __('home.per_page_group') %>">
         <% perOptions.forEach((n) => { %>
           <button class="per-option<%= n === activePer ? ' is-active' : '' %>" type="button" data-per="<%= n %>" aria-pressed="<%= n === activePer ? 'true' : 'false' %>"><%= n %></button>
         <% }) %>
       </div>
-      <span class="per-page-unit">篇</span>
+      <span class="per-page-unit"><%= __('home.per_page_unit') %></span>
     </div>
   </div>
 </section>

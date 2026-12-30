@@ -300,6 +300,37 @@ function postUpdated(post) {
   return result;
 }
 
+/* Client-side strings injected into pages as window.APHO_I18N (raw format strings). */
+const CLIENT_I18N_KEYS = [
+  'site.theme_to_light',
+  'site.theme_to_dark',
+  'code.copy',
+  'code.copied',
+  'code.copy_failed',
+  'post.comments_loading',
+  'post.comments_failed',
+  'post.minute_read',
+  'post.pinned',
+  'search.empty',
+  'search.tip',
+  'pagination.aria',
+  'pagination.prev',
+  'pagination.next'
+];
+
+function clientI18n() {
+  const i18n = hexo.theme && hexo.theme.i18n;
+  if (!i18n || typeof i18n.get !== 'function') return {};
+  const data = i18n.get(i18n.languages) || {};
+  const out = {};
+  CLIENT_I18N_KEYS.forEach((key) => {
+    out[key] = data[key] !== undefined ? data[key] : key;
+  });
+  return out;
+}
+
+hexo.extend.helper.register('aphoI18n', clientI18n);
+
 hexo.extend.helper.register('postUpdated', postUpdated);
 hexo.extend.helper.register('postCover', postCover);
 hexo.extend.helper.register('catHue', catHue);

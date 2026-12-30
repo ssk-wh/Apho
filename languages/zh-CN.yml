@@ -1,0 +1,111 @@
+# Apho 简体中文文案
+common:
+  uncategorized: "随笔"
+
+menu:
+  home: "首页"
+  archives: "归档"
+  tags: "标签"
+  categories: "分类"
+  links: "友链"
+  about: "关于"
+
+site:
+  skip_to_content: "跳到正文"
+  back_to_top: "回到顶部"
+  image_preview: "图片预览"
+  main_nav: "主导航"
+  mobile_nav: "移动端导航"
+  open_menu: "打开菜单"
+  theme_toggle: "切换明暗主题"
+  theme_to_light: "切换到浅色模式"
+  theme_to_dark: "切换到深色模式"
+  search_article: "搜索文章"
+  search_article_title: "搜索文章 (/)"
+
+search:
+  dialog: "站内搜索"
+  placeholder: "搜索文章标题、标签或内容…"
+  input_label: "搜索关键词"
+  close: "关闭搜索"
+  results: "搜索结果"
+  tip: "输入关键词开始搜索"
+  empty: "没有找到相关文章"
+  hint_select: "选择"
+  hint_open: "打开"
+  hint_close: "关闭"
+
+home:
+  hero_title: "持续记录，"
+  hero_title_accent: "保持热爱。"
+  browse: "浏览文章"
+  hero_scroll: "下方还有更多内容，点击向下浏览"
+  pinned_recommend: "置顶推荐"
+  latest: "最新文章"
+  list: "文章列表"
+  view_archives: "全部归档"
+  per_page_label: "每页显示"
+  per_page_group: "每页显示文章数量"
+  per_page_unit: "篇"
+  stat_posts: "篇文章"
+  stat_categories: "个分类"
+  stat_tags: "个标签"
+  stat_since: "开始写作"
+
+archive:
+  title: "文章归档"
+  total: "共 %s 篇文章 · 按时间倒序排列"
+  empty: "还没有文章。"
+  year_count: "%s 篇"
+
+tag:
+  total: "共 %s 篇相关文章"
+
+category:
+  total: "共 %s 篇文章"
+
+page:
+  title_tags: "标签"
+  title_categories: "分类"
+  title_links: "友链"
+  title_about: "关于"
+  about_me: "关于我"
+  tags_desc: "共 %s 个标签，按文章数量排序"
+  categories_desc: "共 %s 个分类"
+  links_desc: "一些值得关注的朋友与博客"
+  cat_count: "%s 篇文章"
+  links_empty: "还没有添加友链。"
+
+post:
+  home: "首页"
+  article: "正文"
+  breadcrumb: "面包屑"
+  toc: "目录"
+  toc_mobile: "本文目录"
+  toc_nav: "文章目录"
+  tags: "标签"
+  prev: "上一篇"
+  next: "下一篇"
+  words: "%s 字"
+  minute_read: "%s 分钟阅读"
+  updated: "更新于 %s"
+  pinned: "置顶"
+  comments: "讨论"
+  comments_welcome: "欢迎留言交流"
+  comments_load: "加载评论区"
+  comments_loading: "评论区加载中…"
+  comments_failed: "评论加载失败，请稍后重试。"
+
+code:
+  copy: "复制代码"
+  copied: "已复制"
+  copy_failed: "复制失败"
+
+pagination:
+  aria: "分页"
+  prev: "上一页"
+  next: "下一页"
+
+footer:
+  nav: "导航"
+  hot_categories: "热门分类"

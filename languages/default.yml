@@ -1,0 +1,111 @@
+# Apho English strings
+common:
+  uncategorized: "Uncategorized"
+
+menu:
+  home: "Home"
+  archives: "Archives"
+  tags: "Tags"
+  categories: "Categories"
+  links: "Links"
+  about: "About"
+
+site:
+  skip_to_content: "Skip to content"
+  back_to_top: "Back to top"
+  image_preview: "Image preview"
+  main_nav: "Main navigation"
+  mobile_nav: "Mobile navigation"
+  open_menu: "Open menu"
+  theme_toggle: "Toggle color theme"
+  theme_to_light: "Switch to light mode"
+  theme_to_dark: "Switch to dark mode"
+  search_article: "Search posts"
+  search_article_title: "Search posts (/)"
+
+search:
+  dialog: "Search"
+  placeholder: "Search titles, tags, or content…"
+  input_label: "Search keywords"
+  close: "Close search"
+  results: "Search results"
+  tip: "Type keywords to start searching"
+  empty: "No matching posts found"
+  hint_select: "Select"
+  hint_open: "Open"
+  hint_close: "Close"
+
+home:
+  hero_title: "Keep writing,"
+  hero_title_accent: "keep loving."
+  browse: "Browse posts"
+  hero_scroll: "More content below, click to scroll down"
+  pinned_recommend: "Pinned post"
+  latest: "Latest Posts"
+  list: "Posts"
+  view_archives: "All archives"
+  per_page_label: "Posts per page"
+  per_page_group: "Posts per page"
+  per_page_unit: "posts"
+  stat_posts: "Posts"
+  stat_categories: "Categories"
+  stat_tags: "Tags"
+  stat_since: "Writing since"
+
+archive:
+  title: "Archives"
+  total: "%s posts in total · newest first"
+  empty: "No posts yet."
+  year_count: "%s posts"
+
+tag:
+  total: "%s related posts"
+
+category:
+  total: "%s posts"
+
+page:
+  title_tags: "Tags"
+  title_categories: "Categories"
+  title_links: "Links"
+  title_about: "About"
+  about_me: "About me"
+  tags_desc: "%s tags in total, sorted by post count"
+  categories_desc: "%s categories in total"
+  links_desc: "Some friends and blogs worth following"
+  cat_count: "%s posts"
+  links_empty: "No links added yet."
+
+post:
+  home: "Home"
+  article: "Article"
+  breadcrumb: "Breadcrumbs"
+  toc: "Table of contents"
+  toc_mobile: "Table of contents"
+  toc_nav: "Table of contents"
+  tags: "Tags"
+  prev: "Previous"
+  next: "Next"
+  words: "%s words"
+  minute_read: "%s min read"
+  updated: "Updated %s"
+  pinned: "Pinned"
+  comments: "Discussion"
+  comments_welcome: "Join the discussion"
+  comments_load: "Load comments"
+  comments_loading: "Loading comments…"
+  comments_failed: "Failed to load comments. Please try again later."
+
+code:
+  copy: "Copy code"
+  copied: "Copied"
+  copy_failed: "Copy failed"
+
+pagination:
+  aria: "Pagination"
+  prev: "Previous"
+  next: "Next"
+
+footer:
+  nav: "Navigation"
+  hot_categories: "Top Categories"
