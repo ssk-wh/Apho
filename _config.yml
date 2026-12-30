@@ -2,6 +2,7 @@
 # Apho 主题配置（Apple + HarmonyOS 风格）
 # 推荐在博客根目录新建 `_config.apho.yml` 覆盖本文件，升级主题不丢配置。
 # 参考 hexo-theme-keep 的配置结构，只保留 Apho 实际生效的配置项。
+# 完整配置说明与合并规则（对象/数组合并行为）见 CONSTRUCTIONS.md。
 # ============================================================
 
 # ---------------- 基础信息 ----------------
@@ -42,11 +43,11 @@ menu:
 # ---------------- 首页首屏 ----------------
 first_screen:
   enable: true                 # 关闭后首页不显示 hero 首屏
-  badge: "HELLO, WORLD"        # 顶部小徽章文案（示例信息）
+  badge: "HELLO, WORLD"        # 顶部小徽章文案（留空回退 HELLO, WORLD）
   title: ""                    # 主标题第一行；留空使用内置文案（随站点 language 切换中英文）
   title_accent: ""             # 主标题第二行（渐变强调）；留空使用内置文案
   description: ""              # 内容定位说明（可留空）
-  tagline: "Keep writing and Keep loving."
+  tagline: "Keep writing and Keep loving."  # 个人格言（留空不显示；同时用于 title/页脚/关于页）
   announcement: ""             # 公告/个性签名（可留空）
 
 # ---------------- 社交链接（留空则不显示） ----------------
@@ -61,7 +62,7 @@ scroll:
 
 # ---------------- 首页文章列表 ----------------
 home:
-  per_page_options: [12, 24, 36, 48]  # 列表底部每页条数选项（建议 3 的倍数）
+  per_page_options: [12, 24, 36, 48]  # 每页条数选项（仅保留 ≥3 且 3 的倍数；在 _config.apho.yml 覆盖会与默认数组合并追加）
   show_stats: true             # hero 统计卡（文章/分类/标签/起始年）
   show_category: true          # 封面左上角显示分类
   show_tags: true              # 卡片底部显示标签
@@ -72,7 +73,7 @@ post:
   word_count:
     wordcount: true            # 显示字数
     min2read: true             # 显示预计阅读时长
-  datetime_format: YYYY-MM-DD  # 文章日期显示格式
+  datetime_format: YYYY-MM-DD  # 日期显示格式（首页卡片/置顶卡/文章页）
 
 # ---------------- 文章目录 ----------------
 toc:
@@ -100,7 +101,7 @@ comment:
 
 # ---------------- RSS（需 hexo-generator-feed） ----------------
 rss:
-  enable: true
+  enable: true                 # false 时移除 head RSS link 并隐藏 RSS 按钮（不停止插件生成 atom.xml）
 
 # ---------------- 图片懒加载 ----------------
 lazyload:

@@ -8,6 +8,10 @@
   const totalTags = site.tags.length;
   const since = info.since || 2020;
   const social = theme.social_contact || {};
+  const homeCfg = theme.home || {};
+  const postCfg = theme.post || {};
+  const showCategory = homeCfg.show_category !== false;
+  const showTags = homeCfg.show_tags !== false;
 
   // 首页 hero 右侧：置顶权重（sticky 数值）最高的一篇；权重相同取日期更新者；无置顶回退最新一篇
   const pinnedTop = posts.filter((p) => p.sticky).sort((a, b) => (Number(b.sticky) - Number(a.sticky)) || (new Date(b.date) - new Date(a.date)));
@@ -20,6 +24,7 @@
     const fCat = fCats.length ? fCats[0] : null;
     const fCatName = fCat ? fCat.name : __('common.uncategorized');
     const fTags = featuredPost.tags && featuredPost.tags.toArray ? featuredPost.tags.toArray() : [];
+    const fCardDate = homeCfg.post_datetime === 'updated' ? (postUpdated(featuredPost) || featuredPost.date) : featuredPost.date;
     fp = {
       url: url_for(featuredPost.path),
       title: featuredPost.title,
@@ -28,8 +33,8 @@
       hue: catHue(fCatName),
       glyph: String(fCatName || featuredPost.title || '·').trim().charAt(0).toUpperCase(),
       tags: fTags.slice(0, 3),
-      dateText: date(featuredPost.date, 'YYYY-MM-DD'),
-      dateXml: date_xml(featuredPost.date),
+      dateText: date(fCardDate, postCfg.datetime_format || 'YYYY-MM-DD'),
+      dateXml: date_xml(fCardDate),
       readTime: calcReadTime(featuredPost),
       excerpt: postExcerpt(featuredPost, 110),
       cover: postCover(featuredPost)
@@ -95,7 +100,7 @@
           <span class="cover-grid"></span>
           <span class="cover-glyph"><%= fp.glyph %></span>
           <% } %>
-          <span class="cover-cat"><%= fp.catName %></span>
+          <% if (showCategory) { %><span class="cover-cat"><%= fp.catName %></span><% } %>
           <span class="cover-index">FEATURED</span>
         </span>
         <span class="hero-card-body">
@@ -107,9 +112,11 @@
           <span class="hero-card-title"><%= fp.title %></span>
           <span class="hero-card-excerpt"><%= fp.excerpt %></span>
           <span class="hero-card-foot">
+            <% if (showTags && fp.tags.length) { %>
             <span class="tag-list">
               <% fp.tags.forEach((tag) => { %><span class="tag">#<%= tag.name %></span><% }) %>
             </span>
+            <% } %>
             <span class="card-arrow" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></span>
           </span>
         </span>

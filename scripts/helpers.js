@@ -342,6 +342,32 @@ hexo.extend.helper.register('sortedPosts', sortedPosts);
 hexo.extend.helper.register('groupByYear', groupByYear);
 hexo.extend.helper.register('pad2', pad2);
 
+/*
+ * RSS <link rel="alternate"> control.
+ * Runs after hexo-generator-feed autodiscovery (priority 10): removes its auto-injected
+ * feed link and adds the theme's own link only when rss.enable !== false and
+ * social_contact.rss is set, using social_contact.rss as the feed path.
+ */
+hexo.extend.filter.register('after_render:html', function (str) {
+  const cfg = (hexo.theme && hexo.theme.config) || {};
+  const rss = cfg.rss || {};
+  const social = cfg.social_contact || {};
+  const enabled = rss.enable !== false;
+  const feedPath = social.rss || '';
+  let html = String(str).replace(/<link\b[^>]*type=["']application\/(?:atom|rss)\+xml["'][^>]*>\s*/gi, '');
+  if (enabled && feedPath && html.includes('</head>')) {
+    const info = cfg.base_info || {};
+    const title = String(info.title || (hexo.config && hexo.config.title) || '')
+      .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const urlFor = require('hexo-util').url_for;
+    const href = urlFor.call(hexo, feedPath);
+    const type = /\.rss$/i.test(feedPath) ? 'application/rss+xml' : 'application/atom+xml';
+    html = html.replace('</head>',
+      `<link rel="alternate" href="${href}"${title ? ` title="${title}"` : ''} type="${type}">\n</head>`);
+  }
+  return html;
+}, 20);
+
 /* Lazily load post images (when lazyload.enable), open external links in a new tab. */
 hexo.extend.filter.register('after_post_render', function (data) {
   if (!data || !data.content) return data;
