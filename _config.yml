@@ -12,9 +12,10 @@ brand:
 
 hero:
   badge: "HELLO, I'M SSK-WH"
-  title: "Write code."       # First line of the hero title
-  title_accent: "Craft stories."  # Second line (gradient)
+  title: "持续记录，"              # 主标题第一行
+  title_accent: "保持热爱。"        # 主标题第二行（渐变）
   tagline: "Keep writing and Keep loving."
+  description: "Linux · C++ · Qt · 系统与工具笔记"  # 内容定位说明，可留空
   announcement: "世界辣么大，我先去看看啦 ..."
 
 # Navigation (Chinese label + small English caption)

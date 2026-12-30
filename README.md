@@ -116,9 +116,10 @@ brand:
 
 hero:
   badge: "HELLO, I'M SSK-WH"
-  title: "Write code."          # hero 第一行
-  title_accent: "Craft stories." # hero 第二行（渐变）
+  title: "持续记录，"            # hero 第一行
+  title_accent: "保持热爱。"      # hero 第二行（渐变）
   tagline: "Keep writing and Keep loving."
+  description: "Linux · C++ · Qt · 系统与工具笔记"  # 内容定位说明（可留空）
   announcement: "世界辣么大，我先去看看啦 ..."
 
 menu:                     # 顺序即导航顺序；label 为中文、en 为移动端副标题
@@ -157,7 +158,7 @@ comments:
 | 配置 | 说明 |
 | --- | --- |
 | `brand.*` | 品牌标字母、名称、灰色后缀、起始年份 |
-| `hero.badge/title/title_accent/tagline/announcement` | 首页 hero 文案 |
+| `hero.badge/title/title_accent/tagline/description/announcement` | 首页 hero 文案；`description` 用于一句话说明博客内容定位，可留空 |
 | `menu.<key>.label/en/path` | 顶部与移动端导航；排序由键顺序决定 |
 | `social.github/email/rss` | 页脚与关于页社交按钮；留空则不显示 |
 | `home.per_page_options` | 首页列表底部每页条数选项，默认 `[12, 24, 36, 48]`；条数取站点的 `_config.yml` `index_generator.per_page`（建议 12） |

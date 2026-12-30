@@ -322,14 +322,16 @@ body.is-post .reading-progress { opacity: 1; }
 .badge-sep { color: var(--border-strong); }
 .hero-title {
   margin: 24px 0 20px;
-  font-size: clamp(2.6rem, 7.2vw, 5.7rem);
-  line-height: 1.03; font-weight: 850; letter-spacing: -.045em;
+  font-size: clamp(2.55rem, 6.8vw, 5.3rem);
+  line-height: 1.12; font-weight: 800; letter-spacing: -.03em;
 }
 .hero-line { display: block; }
 .hero-sub {
-  max-width: 580px; font-size: clamp(1rem, 1.6vw, 1.16rem); color: var(--text-2); line-height: 1.8;
+  max-width: 580px; font-size: clamp(1rem, 1.6vw, 1.12rem); color: var(--text-2); line-height: 1.75;
 }
-.hero-announce { display: block; color: var(--muted); font-size: .94em; margin-top: 4px; }
+.hero-tagline { display: block; }
+.hero-desc { display: block; margin-top: 6px; color: var(--muted); font-size: .92em; letter-spacing: .02em; }
+.hero-announce { display: block; color: var(--muted); font-size: .9em; margin-top: 4px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;

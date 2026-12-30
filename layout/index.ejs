@@ -48,11 +48,12 @@
     <div class="hero-copy">
       <p class="hero-badge"><span class="pulse-dot"></span><%= hero.badge || "HELLO, I'M " + config.author %><span class="badge-sep">/</span>SINCE <%= since %></p>
       <h1 class="hero-title">
-        <span class="hero-line"><%= hero.title || 'Write code.' %></span>
-        <span class="hero-line grad-text"><%= hero.title_accent || 'Craft stories.' %></span>
+        <span class="hero-line"><%= hero.title || '持续记录，' %></span>
+        <span class="hero-line grad-text"><%= hero.title_accent || '保持热爱。' %></span>
       </h1>
       <p class="hero-sub">
-        <span><%= hero.tagline || 'Keep writing and Keep loving.' %></span>
+        <% if (hero.tagline) { %><span class="hero-tagline"><%= hero.tagline %></span><% } %>
+        <% if (hero.description) { %><span class="hero-desc"><%= hero.description %></span><% } %>
         <% if (hero.announcement) { %><span class="hero-announce"><%= hero.announcement %></span><% } %>
       </p>
       <div class="hero-actions">
