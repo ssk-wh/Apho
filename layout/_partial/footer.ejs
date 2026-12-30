@@ -1,0 +1,45 @@
+<%
+  const brand = theme.brand || {};
+  const social = theme.social || {};
+  const menu = theme.menu || {};
+  const cats = (site.categories && site.categories.toArray ? site.categories.toArray() : [])
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 6);
+  const year = new Date().getFullYear();
+  const since = brand.since || year;
+%>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="<%= url_for('/') %>">
+        <span class="brand-mark"><%= brand.mark || 'S' %></span>
+        <span class="brand-text"><%= brand.name || config.author %><span class="brand-dot">.</span><span class="brand-suffix"><%= brand.suffix || 'blog' %></span></span>
+      </a>
+      <p class="footer-tagline"><%= theme.hero && theme.hero.tagline ? theme.hero.tagline : '' %></p>
+      <div class="footer-social">
+        <% if (social.github) { %><a class="social-btn" href="<%= social.github %>" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg></a><% } %>
+        <% if (social.email) { %><a class="social-btn" href="mailto:<%= social.email %>" aria-label="Email"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg></a><% } %>
+        <% if (social.rss) { %><a class="social-btn" href="<%= url_for(social.rss) %>" aria-label="RSS"><svg width="18" height="18" aria-hidden="true"><use href="#i-rss"/></svg></a><% } %>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>导航</h4>
+      <% Object.keys(menu).forEach((key) => { const item = menu[key]; %>
+        <a href="<%= url_for(item.path) %>"><%= item.label %></a>
+      <% }) %>
+    </div>
+
+    <div class="footer-col">
+      <h4>热门分类</h4>
+      <% cats.forEach((cat) => { %>
+        <a href="<%= url_for(cat.path) %>"><%= cat.name %><span class="footer-count"><%= cat.length %></span></a>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© <%= since %>–<%= year %> <%= config.author %>. All rights reserved.</span>
+    <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> · Theme <b>Apho</b></span>
+  </div>
+</footer>

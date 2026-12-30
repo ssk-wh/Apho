@@ -1,0 +1,27 @@
+<%
+  const posts = page.posts.toArray ? page.posts.toArray() : Array.from(page.posts);
+  const hue = catHue(String(page.tag || 'tag').charAt(0));
+%>
+<header class="page-hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="grid-lines"></span>
+  </div>
+  <div class="container page-hero-inner">
+    <p class="eyebrow">TAG</p>
+    <h1 class="page-title"><span class="title-hash">#</span><%= page.tag %></h1>
+    <p class="page-desc">共 <strong><%= posts.length %></strong> 篇相关文章</p>
+  </div>
+</header>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="post-grid post-grid--all">
+      <% posts.forEach((post, i) => { %>
+        <%- partial('_partial/post-card', { post: post, index: i, featured: false }) %>
+      <% }) %>
+    </div>
+    <%- partial('_partial/pagination', { page: page }) %>
+  </div>
+</section>

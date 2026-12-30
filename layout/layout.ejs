@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<%- partial('_partial/head') %>
+<body class="<%= is_home() ? 'is-home' : (is_post() ? 'is-post' : 'is-page') %>">
+  <%- partial('_partial/icons') %>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <%- partial('_partial/header') %>
+  <main id="main">
+    <%- body %>
+  </main>
+  <%- partial('_partial/footer') %>
+  <%- partial('_partial/search') %>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">
+    <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <img src="" alt="">
+  </div>
+  <script src="<%= url_for('/js/main.js') %>?v=1.1.0" defer></script>
+</body>
+</html>

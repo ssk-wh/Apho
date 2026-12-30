@@ -1,0 +1,70 @@
+# ============================================================
+# Theme Apho
+# Apho (Apple + HarmonyOS inspired) — a fast, modern, editorial-style Hexo theme (zero external CSS/JS).
+# ============================================================
+
+# Brand & copy
+brand:
+  mark: S                    # Single letter in the logo mark
+  name: ssk-wh               # Header brand text
+  suffix: blog               # Header brand suffix
+  since: 2020                # Footer copyright start year
+
+hero:
+  badge: "HELLO, I'M SSK-WH"
+  title: "Write code."       # First line of the hero title
+  title_accent: "Craft stories."  # Second line (gradient)
+  tagline: "Keep writing and Keep loving."
+  announcement: "世界辣么大，我先去看看啦 ..."
+
+# Navigation (Chinese label + small English caption)
+menu:
+  home:
+    label: 首页
+    en: Home
+    path: /
+  archives:
+    label: 归档
+    en: Archive
+    path: /archives/
+  tags:
+    label: 标签
+    en: Tags
+    path: /tags/
+  categories:
+    label: 分类
+    en: Categories
+    path: /categories/
+  links:
+    label: 友链
+    en: Links
+    path: /links/
+  about:
+    label: 关于
+    en: About
+    path: /about/
+
+social:
+  github: https://github.com/ssk-wh
+  email: juchengshi@gmail.com
+  rss: /atom.xml
+
+# Comments (Waline, loaded lazily on demand)
+comments:
+  enable: true
+  provider: waline
+  waline:
+    server_url: https://waline-comment-bbfehgah2-ssk-wh.vercel.app/
+    reaction: true
+    version: "3"
+
+# Search (requires hexo-generator-searchdb with search.path: search.json)
+search:
+  enable: true
+  path: /search.json
+
+# Home page
+home:
+  # Page-size options shown at the bottom of the post list (multiples of 3 recommended).
+  per_page_options: [12, 24, 36, 48]
+  show_stats: true

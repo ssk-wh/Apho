@@ -1,0 +1,36 @@
+{
+  "name": "hexo-theme-apho",
+  "version": "1.0.0",
+  "description": "Apho — an Apple + HarmonyOS inspired, fast and expressive Hexo theme.",
+  "keywords": [
+    "hexo",
+    "theme",
+    "blog",
+    "apple",
+    "harmonyos",
+    "apho"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ssk-wh/Apho.git"
+  },
+  "homepage": "https://github.com/ssk-wh/Apho",
+  "bugs": {
+    "url": "https://github.com/ssk-wh/Apho/issues"
+  },
+  "author": "ssk-wh",
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "hexo": ">=7.0.0"
+  },
+  "files": [
+    "_config.yml",
+    "layout",
+    "scripts",
+    "source",
+    "docs",
+    "README.md"
+  ]
+}

@@ -1,0 +1,117 @@
+<%
+  const key = String(page.title || '').toLowerCase();
+  const isTagsPage = key === 'tags';
+  const isCatsPage = key === 'categories';
+  const isLinksPage = key === 'links';
+  const isAboutPage = key === 'about';
+  const social = theme.social || {};
+  const brand = theme.brand || {};
+  const labelMap = { tags: '标签', categories: '分类', links: '友链', about: '关于' };
+  const displayTitle = labelMap[key] || page.title || '';
+%>
+<header class="page-hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="grid-lines"></span>
+  </div>
+  <div class="container page-hero-inner">
+    <p class="eyebrow"><%= isTagsPage ? 'TAGS' : isCatsPage ? 'CATEGORIES' : isLinksPage ? 'FRIENDS' : isAboutPage ? 'ABOUT' : 'PAGE' %></p>
+    <h1 class="page-title">
+      <% if (isAboutPage) { %>关于我<% } else { %><%= displayTitle %><% } %>
+    </h1>
+    <% if (isTagsPage) { %>
+      <p class="page-desc">共 <strong><%= site.tags.length %></strong> 个标签，按文章数量排序</p>
+    <% } else if (isCatsPage) { %>
+      <p class="page-desc">共 <strong><%= site.categories.length %></strong> 个分类</p>
+    <% } else if (isLinksPage) { %>
+      <p class="page-desc">一些值得关注的朋友与博客</p>
+    <% } %>
+  </div>
+</header>
+
+<section class="section section-tight">
+  <div class="container">
+    <% if (isTagsPage) {
+      const tags = site.tags.toArray().sort((a, b) => b.length - a.length);
+      const counts = tags.map((t) => t.length);
+      const min = Math.min.apply(null, counts.concat([0]));
+      const max = Math.max.apply(null, counts.concat([1]));
+    %>
+      <div class="tag-cloud reveal">
+        <% tags.forEach((tag) => {
+          const size = (0.9 + ((tag.length - min) / (max - min || 1)) * 0.5).toFixed(2);
+        %>
+          <a class="tag-pill" href="<%= url_for(tag.path) %>" style="font-size:<%= size %>rem">
+            <span class="tag-pill-name">#<%= tag.name %></span>
+            <span class="tag-pill-count"><%= tag.length %></span>
+          </a>
+        <% }) %>
+      </div>
+
+    <% } else if (isCatsPage) {
+      const cats = site.categories.toArray().sort((a, b) => b.length - a.length);
+    %>
+      <div class="cat-grid">
+        <% cats.forEach((cat, i) => { const hue = catHue(cat.name); %>
+          <a class="cat-card reveal" href="<%= url_for(cat.path) %>" style="--hue:<%= hue %>;--d:<%= Math.min(i, 8) * 0.04 %>s">
+            <span class="cat-glyph" aria-hidden="true"><%= String(cat.name).trim().charAt(0).toUpperCase() %></span>
+            <span class="cat-info">
+              <span class="cat-name"><%= cat.name %></span>
+              <span class="cat-count"><%= cat.length %> 篇文章</span>
+            </span>
+            <span class="cat-arrow"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+        <% }) %>
+      </div>
+
+    <% } else if (isLinksPage) {
+      const raw = (site.data && site.data.links) || [];
+      const items = Array.isArray(raw) ? raw.filter((l) => l && l.link) : [];
+    %>
+      <% if (items.length) { %>
+      <div class="links-grid">
+        <% items.forEach((link, i) => { %>
+          <a class="link-card reveal" href="<%= link.link %>" target="_blank" rel="noopener" style="--d:<%= Math.min(i, 8) * 0.05 %>s">
+            <span class="link-avatar" aria-hidden="true">
+              <% if (link.avatar) { %><img src="<%= link.avatar %>" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><% } else { %><span><%= String(link.name || '?').charAt(0) %></span><% } %>
+            </span>
+            <span class="link-info">
+              <span class="link-name"><%= link.name %><svg width="14" height="14" aria-hidden="true"><use href="#i-external"/></svg></span>
+              <span class="link-desc"><%= link.description || '' %></span>
+            </span>
+          </a>
+        <% }) %>
+      </div>
+      <% } else { %>
+      <p class="empty-state">还没有添加友链。</p>
+      <% } %>
+
+    <% } else if (isAboutPage) { %>
+      <div class="about-wrap">
+        <div class="about-card reveal">
+          <div class="about-head">
+            <span class="about-avatar"><%= brand.mark || 'S' %></span>
+            <div class="about-id">
+              <strong><%= config.author %></strong>
+              <span><%= theme.hero && theme.hero.tagline ? theme.hero.tagline : '' %></span>
+            </div>
+            <div class="about-social">
+              <% if (social.github) { %><a class="social-btn" href="<%= social.github %>" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg></a><% } %>
+              <% if (social.email) { %><a class="social-btn" href="mailto:<%= social.email %>" aria-label="Email"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg></a><% } %>
+              <% if (social.rss) { %><a class="social-btn" href="<%= url_for(social.rss) %>" aria-label="RSS"><svg width="18" height="18" aria-hidden="true"><use href="#i-rss"/></svg></a><% } %>
+            </div>
+          </div>
+          <div class="post-body"><%- page.content %></div>
+        </div>
+      </div>
+
+    <% } else { %>
+      <div class="about-wrap">
+        <div class="post-panel reveal">
+          <div class="post-body"><%- page.content %></div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>

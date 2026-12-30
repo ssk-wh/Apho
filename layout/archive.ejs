@@ -1,0 +1,48 @@
+<%
+  const groups = groupByYear(page.posts);
+  const total = site.posts.length;
+%>
+<header class="page-hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="grid-lines"></span>
+  </div>
+  <div class="container page-hero-inner">
+    <p class="eyebrow">ARCHIVE</p>
+    <h1 class="page-title">文章归档</h1>
+    <p class="page-desc">共 <strong><%= total %></strong> 篇文章 · 按时间倒序排列</p>
+  </div>
+</header>
+
+<section class="section section-tight">
+  <div class="container narrow">
+    <% if (!groups.length) { %>
+      <p class="empty-state">还没有文章。</p>
+    <% } %>
+    <% groups.forEach((group) => { %>
+    <div class="archive-group reveal">
+      <div class="archive-year">
+        <span class="year-num"><%= group.year %></span>
+        <span class="year-count"><%= group.posts.length %> 篇</span>
+      </div>
+      <ul class="archive-list">
+        <% group.posts.forEach((post) => {
+          const cats = post.categories && post.categories.toArray ? post.categories.toArray() : [];
+          const cat = cats.length ? cats[0] : null;
+        %>
+        <li class="archive-item">
+          <a href="<%= url_for(post.path) %>">
+            <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'MM-DD') %></time>
+            <span class="arch-title"><%= post.title %></span>
+            <% if (cat) { %><span class="arch-cat" style="--hue:<%= catHue(cat.name) %>"><%= cat.name %></span><% } %>
+            <svg class="arch-arrow" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </li>
+        <% }) %>
+      </ul>
+    </div>
+    <% }) %>
+    <%- partial('_partial/pagination', { page: page }) %>
+  </div>
+</section>

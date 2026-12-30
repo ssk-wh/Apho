@@ -1,0 +1,23 @@
+<% if (page.total > 1) { %>
+<nav class="pagination" aria-label="分页">
+  <% if (page.prev) { %>
+    <a class="page-btn page-nav" href="<%= url_for(page.prev_link) %>" rel="prev">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>上一页</span>
+    </a>
+  <% } else { %>
+    <span class="page-btn page-nav is-disabled" aria-disabled="true">
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>上一页</span>
+    </span>
+  <% } %>
+  <span class="page-info"><b><%= page.current %></b><span>/</span><%= page.total %></span>
+  <% if (page.next) { %>
+    <a class="page-btn page-nav" href="<%= url_for(page.next_link) %>" rel="next">
+      <span>下一页</span><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+    </a>
+  <% } else { %>
+    <span class="page-btn page-nav is-disabled" aria-disabled="true">
+      <span>下一页</span><svg width="16" height="16" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+    </span>
+  <% } %>
+</nav>
+<% } %>

@@ -1,0 +1,135 @@
+<%
+  const cats = page.categories && page.categories.toArray ? page.categories.toArray() : [];
+  const cat = cats.length ? cats[0] : null;
+  const catName = cat ? cat.name : '随笔';
+  const hue = catHue(catName);
+  const tags = page.tags && page.tags.toArray ? page.tags.toArray() : [];
+  const rt = calcReadTime(page);
+  const wc = calcWords(page);
+  let tocHtml = '';
+  if (page.toc !== false) {
+    try { tocHtml = toc(page.content, { list_number: false, max_depth: 4 }); } catch (e) { tocHtml = ''; }
+  }
+  const hasToc = tocHtml && tocHtml.trim().length > 0;
+  const updatedDate = postUpdated(page) || (page.updated ? new Date(page.updated) : null);
+  const updatedTs = updatedDate && !isNaN(updatedDate.getTime()) ? updatedDate.getTime() : 0;
+  const dateTs = new Date(page.date).getTime();
+  const showUpdated = updatedTs && updatedTs - dateTs > 86400000;
+  const showComments = page.comments !== false && theme.comments && theme.comments.enable && theme.comments.provider === 'waline' && theme.comments.waline && theme.comments.waline.server_url;
+  const waline = (theme.comments && theme.comments.waline) || {};
+%>
+<article class="post" style="--hue:<%= hue %>">
+  <header class="post-hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="grid-lines"></span>
+    </div>
+    <div class="container post-hero-inner">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="<%= url_for('/') %>">首页</a>
+        <span class="crumb-sep">/</span>
+        <% if (cat) { %>
+          <a href="<%= url_for(cat.path) %>"><%= cat.name %></a>
+          <span class="crumb-sep">/</span>
+        <% } %>
+        <span class="crumb-current">正文</span>
+      </nav>
+      <h1 class="post-title"><%= page.title %></h1>
+      <div class="post-meta">
+        <span class="meta-item">
+          <svg width="15" height="15" aria-hidden="true"><use href="#i-calendar"/></svg>
+          <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+        </span>
+        <span class="meta-dot"></span>
+        <span class="meta-item">
+          <svg width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>
+          <%= wc %> 字
+        </span>
+        <span class="meta-dot"></span>
+        <span class="meta-item">
+          <svg width="15" height="15" aria-hidden="true"><use href="#i-clock"/></svg>
+          <%= rt %> 分钟阅读
+        </span>
+        <% if (showUpdated) { %>
+        <span class="meta-dot"></span>
+        <span class="meta-item">更新于 <%= date(updatedDate, 'YYYY-MM-DD') %></span>
+        <% } %>
+      </div>
+      <% if (tags.length) { %>
+      <div class="post-tags">
+        <% tags.forEach((tag) => { %>
+          <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="post-layout<%= hasToc ? ' has-toc' : '' %>">
+      <div class="post-main">
+        <% if (hasToc) { %>
+        <details class="toc-mobile">
+          <summary><svg width="16" height="16" aria-hidden="true"><use href="#i-list"/></svg> 本文目录</summary>
+          <nav class="toc-wrap"><%- tocHtml %></nav>
+        </details>
+        <% } %>
+
+        <div class="post-panel">
+          <div class="post-body" id="post-content"><%- page.content %></div>
+        </div>
+
+        <footer class="post-footer">
+          <% if (tags.length) { %>
+          <div class="post-end-tags">
+            <span class="post-end-label"><svg width="15" height="15" aria-hidden="true"><use href="#i-tag"/></svg>标签</span>
+            <% tags.forEach((tag) => { %>
+              <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+            <% }) %>
+          </div>
+          <% } %>
+          <div class="post-nav">
+            <% if (page.prev) { %>
+            <a class="post-nav-item" href="<%= url_for(page.prev.path) %>">
+              <span class="dir"><svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-left"/></svg>上一篇</span>
+              <span class="t"><%= page.prev.title %></span>
+            </a>
+            <% } else { %><span class="post-nav-item is-empty"></span><% } %>
+            <% if (page.next) { %>
+            <a class="post-nav-item next" href="<%= url_for(page.next.path) %>">
+              <span class="dir">下一篇<svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+              <span class="t"><%= page.next.title %></span>
+            </a>
+            <% } else { %><span class="post-nav-item is-empty"></span><% } %>
+          </div>
+        </footer>
+
+        <% if (showComments) { %>
+        <section class="comments" id="comments" aria-label="评论区">
+          <div class="comments-head">
+            <h3>讨论</h3>
+            <span>欢迎留言交流</span>
+          </div>
+          <div class="comments-mount" id="waline"
+               data-server="<%= waline.server_url %>"
+               data-path="<%= page.path %>"
+               data-reaction="<%= waline.reaction !== false %>"
+               data-version="<%= waline.version || '3' %>">
+            <button class="comments-load" id="comments-load" type="button">加载评论区</button>
+          </div>
+        </section>
+        <% } %>
+      </div>
+
+      <% if (hasToc) { %>
+      <aside class="post-aside">
+        <div class="toc-card">
+          <div class="toc-title"><svg width="15" height="15" aria-hidden="true"><use href="#i-list"/></svg>目录</div>
+          <nav class="toc-wrap" aria-label="文章目录"><%- tocHtml %></nav>
+        </div>
+      </aside>
+      <% } %>
+    </div>
+  </div>
+</article>

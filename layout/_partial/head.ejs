@@ -1,0 +1,62 @@
+<%
+  const siteTitle = config.title;
+  let docTitle = siteTitle;
+  if (is_home()) {
+    docTitle = siteTitle + ' · ' + (theme.hero && theme.hero.tagline ? theme.hero.tagline : 'Blog');
+  } else if (is_post()) {
+    docTitle = page.title + ' · ' + siteTitle;
+  } else if (is_tag()) {
+    docTitle = '标签 · ' + page.tag + ' · ' + siteTitle;
+  } else if (is_category()) {
+    docTitle = '分类 · ' + page.category + ' · ' + siteTitle;
+  } else if (is_archive()) {
+    docTitle = '归档 · ' + siteTitle;
+  } else if (page.title) {
+    const labelMap = { tags: '标签', categories: '分类', links: '友链', about: '关于' };
+    docTitle = (labelMap[String(page.title).toLowerCase()] || page.title) + ' · ' + siteTitle;
+  }
+  let desc = page.description || '';
+  if (!desc && is_post()) desc = postExcerpt(page, 140);
+  if (!desc) desc = (theme.hero && theme.hero.tagline ? theme.hero.tagline + ' · ' : '') + siteTitle;
+  const canonical = full_url_for(page.path || '');
+  const logo = url_for('/images/logo.svg');
+  const cssHref = url_for('/css/style.css') + '?v=1.1.0';
+%>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07080d">
+  <title><%= docTitle %></title>
+  <meta name="description" content="<%= desc %>">
+  <meta name="author" content="<%= config.author %>">
+  <% if (config.keywords) { %><meta name="keywords" content="<%= config.keywords %>"><% } %>
+  <link rel="canonical" href="<%= canonical %>">
+  <meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
+  <meta property="og:title" content="<%= docTitle %>">
+  <meta property="og:description" content="<%= desc %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:site_name" content="<%= siteTitle %>">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="<%= logo %>" type="image/svg+xml">
+  <link rel="alternate" href="<%= url_for('/atom.xml') %>" title="<%= siteTitle %>" type="application/atom+xml">
+  <link rel="preload" as="style" href="<%= cssHref %>">
+  <link rel="stylesheet" href="<%= cssHref %>">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var q = '';
+      try { q = new URLSearchParams(location.search).get('theme') || ''; } catch (e) {}
+      if (q === 'light' || q === 'dark') {
+        d.setAttribute('data-theme', q);
+        try { localStorage.setItem('apho-theme', q); } catch (e) {}
+      } else {
+        try {
+          var t = localStorage.getItem('apho-theme');
+          d.setAttribute('data-theme', t === 'light' || t === 'dark' ? t : 'dark');
+        } catch (e) { d.setAttribute('data-theme', 'dark'); }
+      }
+    })();
+  </script>
+  <style>html{background:#07080d}html[data-theme="light"]{background:#f5f6fb}</style>
+</head>

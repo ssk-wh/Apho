@@ -1,0 +1,54 @@
+<%
+  const cats = post.categories && post.categories.toArray ? post.categories.toArray() : [];
+  const cat = cats.length ? cats[0] : null;
+  const catName = cat ? cat.name : '随笔';
+  const hue = catHue(catName);
+  const tags = post.tags && post.tags.toArray ? post.tags.toArray() : [];
+  const rt = calcReadTime(post);
+  const glyph = String(catName || post.title || '·').trim().charAt(0).toUpperCase();
+  const excerpt = postExcerpt(post, featured ? 170 : 92);
+  const url = url_for(post.path);
+  const idx = typeof index === 'number' ? index : 0;
+  const cover = postCover(post);
+%>
+<article class="post-card<%= featured ? ' post-card--featured' : '' %> reveal" style="--hue:<%= hue %>;--d:<%= (Math.min(idx, 5) * 0.04).toFixed(2) %>s">
+  <a class="card-cover<%= cover ? ' has-photo' : '' %>" href="<%= url %>" tabindex="-1" aria-hidden="true">
+    <% if (cover) { %>
+    <img class="cover-photo" src="<%= cover %>" alt="" loading="lazy" decoding="async">
+    <span class="cover-grid"></span>
+    <span class="cover-orb"></span>
+    <% } else { %>
+    <span class="cover-orb"></span>
+    <span class="cover-grid"></span>
+    <span class="cover-glyph"><%= glyph %></span>
+    <% } %>
+    <span class="cover-cat"><%= catName %></span>
+    <span class="cover-index"><%= pad2(idx + 1) %></span>
+  </a>
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="meta-item">
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+      </span>
+      <span class="meta-dot"></span>
+      <span class="meta-item">
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-clock"/></svg>
+        <%= rt %> 分钟阅读
+      </span>
+      <% if (post.sticky) { %><span class="pin-badge">置顶</span><% } %>
+    </div>
+    <h3 class="card-title"><a href="<%= url %>"><%= post.title %></a></h3>
+    <% if (excerpt) { %><p class="card-excerpt"><%= excerpt %></p><% } %>
+    <div class="card-foot">
+      <div class="tag-list">
+        <% tags.slice(0, featured ? 4 : 3).forEach((tag) => { %>
+          <a class="tag" href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+        <% }) %>
+      </div>
+      <span class="card-arrow" aria-hidden="true">
+        <svg width="16" height="16"><use href="#i-arrow-right"/></svg>
+      </span>
+    </div>
+  </div>
+</article>
