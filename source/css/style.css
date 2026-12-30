@@ -414,8 +414,8 @@ body.is-post .reading-progress { opacity: 1; }
   transition: transform var(--motion-full) var(--ease-spring);
 }
 .card-cover.has-photo .cover-orb {
-  border-color: rgba(255, 255, 255, .5);
-  box-shadow: 0 0 0 24px rgba(255, 255, 255, .08), 0 0 0 50px rgba(255, 255, 255, .045);
+  /* 有图封面与无图封面保持同一分类色圆环，不再单独改白色 */
+  opacity: .92;
 }
 .cover-photo {
   position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none;
