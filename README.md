@@ -3,7 +3,6 @@
 **Apho = Apple + HarmonyOS**。一款融合 Apple HIG 的克制排版与鸿蒙式 Q 弹手感的 Hexo 主题：大气、时尚、零外部资源依赖、首屏打开快。
 
 - 线上示例：<https://ssk-wh.github.io/>
-- 仓库地址：<https://github.com/ssk-wh/Apho>
 
 ![Apho 深色首页](docs/preview-dark.png)
 ![Apho 浅色首页](docs/preview-light.png)
@@ -34,4 +33,4 @@
 
 ## 📄 License
 
-发布前由作者确认并补充 `LICENSE` 文件（建议 MIT）。
+[AGPL-3.0](LICENSE)，与 [hexo-theme-keep](https://github.com/XPoet/hexo-theme-keep) 协议保持一致。
