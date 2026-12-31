@@ -299,50 +299,58 @@ body.no-progress .reading-progress { display: none; }
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .hero-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
-/* Multiple pinned posts: compact deck overlapped at rest, fanned out and fully readable on hover / focus-within */
-.hero-fan { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; justify-items: center; padding: 6px 0 10px; isolation: isolate; }
+/* Multiple pinned posts: full-size deck overlapped at rest; hover / focus-within shrinks cards and fans them out */
+.hero-fan { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; justify-items: center; align-content: center; padding: 6px 0 10px; isolation: isolate; }
 .hero-fan .hero-fan-card {
-  grid-area: 1 / 1; width: 222px; max-width: 100%; border-radius: 20px; background: var(--bg-elev);
-  transform-origin: 50% 86%; will-change: transform;
-  transition: transform var(--motion-full) var(--ease-spring-soft), border-color var(--motion-local), box-shadow var(--motion-full);
+  grid-area: 1 / 1; width: 100%; align-self: center; background: var(--bg-elev);
+  transform-origin: 50% 50%; will-change: transform;
+  transition: width var(--motion-full) var(--ease-spring-soft), transform var(--motion-full) var(--ease-spring-soft),
+    border-color var(--motion-local), box-shadow var(--motion-full), border-radius var(--motion-full);
 }
-.hero-fan .card-cover.hero-card-cover { height: 112px; }
-.hero-fan .hero-card .cover-glyph { font-size: 7rem; right: -2px; bottom: -32px; }
-.hero-fan .hero-card .cover-cat { left: 10px; top: 10px; padding: 3px 9px; font-size: 10px; }
-.hero-fan .hero-card .cover-index { font-size: 9px; letter-spacing: .1em; }
-.hero-fan .hero-card-body { padding: 13px 14px 13px; }
-.hero-fan .hero-card-meta { gap: 5px; font-size: 10.5px; }
-.hero-fan .hero-card-meta svg { width: 11px; height: 11px; }
-.hero-fan .hero-card-title { margin: 8px 0 0; font-size: .96rem; font-weight: 750; line-height: 1.4; -webkit-line-clamp: 4; }
-.hero-fan .hero-card-excerpt { display: none; }
-.hero-fan .hero-card-foot { justify-content: flex-end; margin-top: 10px; }
-.hero-fan .hero-card-foot .tag-list { display: none; }
-.hero-fan .card-arrow { width: 26px; height: 26px; }
+.hero-fan .hero-fan-card .card-cover.hero-card-cover { transition: height var(--motion-full) var(--ease-spring-soft); }
+.hero-fan .hero-fan-card .hero-card-body { transition: padding var(--motion-full) var(--ease-spring-soft); }
+.hero-fan .hero-fan-card .hero-card-meta { transition: font-size var(--motion-full) var(--ease-spring-soft), gap var(--motion-full) var(--ease-spring-soft); }
+.hero-fan .hero-fan-card .hero-card-title { transition: font-size var(--motion-full) var(--ease-spring-soft), margin var(--motion-full) var(--ease-spring-soft), color var(--motion-short); }
+.hero-fan .hero-fan-card .hero-card-excerpt {
+  max-height: 72px; opacity: 1;
+  transition: max-height var(--motion-full) var(--ease-spring-soft), opacity var(--motion-local) var(--ease-standard), margin var(--motion-full) var(--ease-spring-soft);
+}
+.hero-fan .hero-fan-card .hero-card-foot .tag-list {
+  max-width: 340px; max-height: 32px; overflow: hidden;
+  transition: max-width var(--motion-full) var(--ease-spring-soft), max-height var(--motion-full) var(--ease-spring-soft), opacity var(--motion-local) var(--ease-standard);
+}
+.hero-fan .hero-fan-card .cover-glyph { transition: transform var(--motion-full) var(--ease-spring), font-size var(--motion-full) var(--ease-spring-soft); }
+.hero-fan .hero-fan-card .cover-cat { transition: transform var(--motion-local) var(--ease-spring), left var(--motion-full), top var(--motion-full), padding var(--motion-full), font-size var(--motion-full); }
 .hero-fan--2 .hero-fan-card.fc-top, .hero-fan--3 .hero-fan-card.fc-top { z-index: 3; transform: translate(2px, -2px) rotate(1.4deg); }
 .hero-fan--3 .hero-fan-card.fc-mid { z-index: 2; transform: translate(0, 2px); }
 .hero-fan--2 .hero-fan-card.fc-left, .hero-fan--3 .hero-fan-card.fc-left { z-index: 1; transform: translate(-3px, 4px) rotate(-1.8deg); }
-/* reserve the overlapped right strip on the two back cards so their titles stay fully readable when fanned */
-.hero-fan--3 .fc-left .hero-card-body, .hero-fan--3 .fc-mid .hero-card-body { padding-right: 54px; }
-.hero-fan:hover .hero-fan-card, .hero-fan:focus-within .hero-fan-card { box-shadow: 0 28px 56px -24px rgba(0, 0, 0, .55), var(--card-shadow); }
-.hero-fan .hero-fan-card:hover { border-color: hsl(var(--hue) 85% 65% / .55); box-shadow: 0 26px 54px -24px hsl(var(--hue) 80% 55% / .55), var(--card-shadow); }
-/* 3-card fan: back-left tilts left, middle stays centred, top/front tilts right */
-.hero-fan--3:hover .hero-fan-card.fc-top, .hero-fan--3:focus-within .hero-fan-card.fc-top { transform: translate(176px, 4px) rotate(8deg); }
-.hero-fan--3:hover .hero-fan-card.fc-mid, .hero-fan--3:focus-within .hero-fan-card.fc-mid { transform: translate(0, 8px); }
-.hero-fan--3:hover .hero-fan-card.fc-left, .hero-fan--3:focus-within .hero-fan-card.fc-left { transform: translate(-176px, 4px) rotate(-8deg); }
-/* 2-card fan: back-left + top/front, almost fully separated */
-.hero-fan--2:hover .hero-fan-card.fc-top, .hero-fan--2:focus-within .hero-fan-card.fc-top { transform: translate(112px, 4px) rotate(8deg); }
-.hero-fan--2:hover .hero-fan-card.fc-left, .hero-fan--2:focus-within .hero-fan-card.fc-left { transform: translate(-112px, 6px) rotate(-8deg); }
-@media (max-width: 1360px) and (min-width: 1025px) {
-  .hero-fan .hero-fan-card { width: 188px; border-radius: 18px; }
-  .hero-fan .card-cover.hero-card-cover { height: 98px; }
-  .hero-fan .hero-card-body { padding: 12px 12px; }
-  .hero-fan .hero-card-title { font-size: .9rem; }
-  .hero-fan--3 .fc-left .hero-card-body, .hero-fan--3 .fc-mid .hero-card-body { padding-right: 58px; }
-  .hero-fan--3:hover .hero-fan-card.fc-top, .hero-fan--3:focus-within .hero-fan-card.fc-top { transform: translate(136px, 4px) rotate(7deg); }
-  .hero-fan--3:hover .hero-fan-card.fc-mid, .hero-fan--3:focus-within .hero-fan-card.fc-mid { transform: translate(0, 8px); }
-  .hero-fan--3:hover .hero-fan-card.fc-left, .hero-fan--3:focus-within .hero-fan-card.fc-left { transform: translate(-136px, 4px) rotate(-7deg); }
-  .hero-fan--2:hover .hero-fan-card.fc-top, .hero-fan--2:focus-within .hero-fan-card.fc-top { transform: translate(92px, 4px) rotate(7.5deg); }
-  .hero-fan--2:hover .hero-fan-card.fc-left, .hero-fan--2:focus-within .hero-fan-card.fc-left { transform: translate(-92px, 6px) rotate(-7.5deg); }
+.hero-fan .hero-fan-card:hover { border-color: hsl(var(--hue) 85% 65% / .55); }
+@media (min-width: 1025px) {
+  .hero-fan { min-height: 462px; }
+  .hero-fan:hover .hero-fan-card, .hero-fan:focus-within .hero-fan-card {
+    width: 212px; border-radius: 18px;
+    box-shadow: 0 28px 56px -24px rgba(0, 0, 0, .55), var(--card-shadow);
+  }
+  .hero-fan--3:hover .hero-fan-card, .hero-fan--3:focus-within .hero-fan-card { width: 190px; }
+  .hero-fan:hover .card-cover.hero-card-cover, .hero-fan:focus-within .card-cover.hero-card-cover { height: 102px; }
+  .hero-fan:hover .hero-card-body, .hero-fan:focus-within .hero-card-body { padding: 12px 13px; }
+  .hero-fan:hover .hero-card-meta, .hero-fan:focus-within .hero-card-meta { font-size: 10.5px; gap: 5px; }
+  .hero-fan:hover .hero-card-meta svg, .hero-fan:focus-within .hero-card-meta svg { width: 11px; height: 11px; }
+  .hero-fan:hover .hero-card-title, .hero-fan:focus-within .hero-card-title { margin: 7px 0 0; font-size: .92rem; font-weight: 750; line-height: 1.4; -webkit-line-clamp: 4; }
+  .hero-fan:hover .hero-card-excerpt, .hero-fan:focus-within .hero-card-excerpt { max-height: 0; opacity: 0; margin-bottom: 0; }
+  .hero-fan:hover .hero-card-foot, .hero-fan:focus-within .hero-card-foot { justify-content: flex-end; margin-top: 8px; }
+  .hero-fan:hover .hero-card-foot .tag-list, .hero-fan:focus-within .hero-card-foot .tag-list { max-width: 0; max-height: 0; opacity: 0; pointer-events: none; }
+  .hero-fan:hover .card-arrow, .hero-fan:focus-within .card-arrow { width: 26px; height: 26px; }
+  .hero-fan:hover .cover-glyph, .hero-fan:focus-within .cover-glyph { font-size: 7rem; right: -2px; bottom: -32px; }
+  .hero-fan:hover .cover-cat, .hero-fan:focus-within .cover-cat { left: 10px; top: 10px; padding: 3px 9px; font-size: 10px; }
+  .hero-fan:hover .cover-index, .hero-fan:focus-within .cover-index { font-size: 9px; letter-spacing: .1em; }
+  /* 2 pinned: two cards fanned left / right (tilted outward) */
+  .hero-fan--2:hover .hero-fan-card.fc-top, .hero-fan--2:focus-within .hero-fan-card.fc-top { transform: translate(124px, 4px) rotate(8deg); }
+  .hero-fan--2:hover .hero-fan-card.fc-left, .hero-fan--2:focus-within .hero-fan-card.fc-left { transform: translate(-124px, 6px) rotate(-8deg); }
+  /* 3 pinned: diamond layout — two cards on top (tilted outward), one card centred below */
+  .hero-fan--3:hover .hero-fan-card.fc-top, .hero-fan--3:focus-within .hero-fan-card.fc-top { transform: translate(104px, -78px) rotate(9deg); }
+  .hero-fan--3:hover .hero-fan-card.fc-mid, .hero-fan--3:focus-within .hero-fan-card.fc-mid { transform: translate(-104px, -78px) rotate(-9deg); }
+  .hero-fan--3:hover .hero-fan-card.fc-left, .hero-fan--3:focus-within .hero-fan-card.fc-left { transform: translate(0, 88px) rotate(0deg); }
 }
 .hero-scroll {
   position: absolute; left: 50%; bottom: 22px; z-index: 2; margin-left: -23px;
@@ -1125,9 +1133,19 @@ button, .btn, .page-btn, .tag-pill, summary, .tag, .social-btn { touch-action: m
   .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(310px, 372px); gap: 28px; }
   .hero-card-cover { height: 168px; }
   .hero-card-body { padding: 20px 22px; }
-  .hero-fan { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x proximity; justify-content: flex-start; }
-  .hero-fan .hero-fan-card { flex: 0 0 210px; width: 210px; grid-area: auto; transform: none !important; scroll-snap-align: start; }
-  .hero-fan--3 .fc-left .hero-card-body, .hero-fan--3 .fc-mid .hero-card-body { padding-right: 12px; }
+  .hero-fan { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x proximity; justify-content: flex-start; min-height: 0; }
+  .hero-fan .hero-fan-card { flex: 0 0 210px; width: 210px; grid-area: auto; transform: none !important; scroll-snap-align: start; border-radius: 18px; }
+  .hero-fan .card-cover.hero-card-cover { height: 96px; }
+  .hero-fan .hero-card-body { padding: 12px 12px; }
+  .hero-fan .hero-card-meta { font-size: 10.5px; gap: 5px; }
+  .hero-fan .hero-card-meta svg { width: 11px; height: 11px; }
+  .hero-fan .hero-card-title { margin: 7px 0 0; font-size: .9rem; line-height: 1.4; -webkit-line-clamp: 4; }
+  .hero-fan .hero-card-excerpt { display: none; }
+  .hero-fan .hero-card-foot { justify-content: flex-end; margin-top: 8px; }
+  .hero-fan .hero-card-foot .tag-list { display: none; }
+  .hero-fan .card-arrow { width: 26px; height: 26px; }
+  .hero-fan .cover-glyph { font-size: 7rem; right: -2px; bottom: -32px; }
+  .hero-fan .cover-cat { left: 10px; top: 10px; padding: 3px 9px; font-size: 10px; }
   .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .post-card--featured { grid-column: span 2; }
   .post-card--featured .card-cover { width: 40%; min-height: 250px; }
