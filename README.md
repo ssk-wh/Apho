@@ -1,37 +1,39 @@
 # Apho
 
-**Apho = Apple + HarmonyOS**。一款融合 Apple HIG 的克制排版与鸿蒙式 Q 弹手感的 Hexo 主题：大气、时尚、零外部资源依赖、首屏打开快。
+English | [简体中文](README.zh-CN.md)
 
-- 线上示例：<https://ssk-wh.github.io/>
+**Apho = Apple + HarmonyOS.** A Hexo theme that blends the restrained typography of Apple's HIG with bouncy, springy HarmonyOS-style motion: bold, polished, zero external resource dependencies, and fast on first paint.
 
-![Apho 深色首页](docs/preview-dark.png)
-![Apho 浅色首页](docs/preview-light.png)
+- Live demo: <https://ssk-wh.github.io/>
 
-## ✨ 效果
+![Apho dark homepage](docs/preview-dark.png)
+![Apho light homepage](docs/preview-light.png)
 
-- **首页**：大字号主标题 + 内容定位 + 置顶推荐卡（`sticky` 权重最高文章，自动选图封面）；下方 3 列卡片网格，卡片支持分类色渐变 / 文章图片自动封面、圆圈装饰与斜放图片；列表底部可切换每页 12 / 24 / 36 / 48 篇，屏幕底部居中提供纯图标的下方内容提示。
-- **封面**：文章内含本地图片时，自动挑选宽高比最接近封面且分辨率足够的一张铺满封面（叠加分类色渐变、网格线、圆圈装饰，hover 旋转放大）；没有合适图片时使用分类首字母 + 渐变动效封面。
-- **文章页**：右侧粘性目录 + 滚动高亮（窄屏折叠）、阅读进度条、代码块语言标签 / 复制按钮 / 行号对齐、图片懒加载与点击灯箱、上下篇导航、Waline 评论懒加载、「更新于」取文件最后 git 提交时间。
-- **页面**：归档时间线、标签云、分类卡片、友链、关于、分页、站内搜索（`/` 或 `Ctrl/⌘ + K`，按需加载 `search.json`）。
-- **动效**：语义化 Motion Token + 弹簧曲线，按下即时回缩、松手回弹；卡片、按钮、图标、标签、分类、友链、归档行均有丰富 hover 交互，完整支持 `prefers-reduced-motion`。
-- **性能与无障碍**：零 Web 字体 / 零外部 CSS、JS、图标（内联 SVG）；首屏仅 1 HTML + 1 CSS + 1 JS（gzip 约 24 KB）；全交互键盘可达、`focus-visible`、`aria` 语义、移动端 44px 命中区、文本对比度 ≥ 4.5:1。
-- **明暗双主题**：深色优先，右上角一键切换；响应式适配桌面 / 平板 / 手机。
-- **中英文 i18n**：内置简体中文 / English 界面文案，跟随站点 `language` 自动切换，覆盖模板与动态脚本文案。
+## ✨ Features
 
-| 文章页 | 列表底部与每页切换 | 代码块 |
+- **Homepage**: large display title + intro + pinned recommendation card (the post with the highest `sticky` weight, with automatic cover selection); a 3-column card grid below with category-hue gradients / automatic post-image covers, orb rings and tilted photos; page-size switcher (12 / 24 / 36 / 48 posts per page) at the bottom of the list; an icon-only scroll hint centered at the bottom of the hero.
+- **Covers**: when a post contains local images, the one with sufficient resolution and the aspect ratio closest to the cover is picked to fill the cover (category-hue gradient, grid lines, orb ring and hover rotate-zoom layered on top); otherwise the cover falls back to the category initial with an animated gradient.
+- **Post page**: sticky table of contents with scroll highlight (collapsible on narrow screens), reading progress bar, code block language label / copy button / aligned line numbers, lazy-loaded images with lightbox, previous/next navigation, lazy-loaded Waline comments, and an "Updated" date taken from the last git commit of the file.
+- **Pages**: archive timeline, tag cloud, category cards, links, about, pagination, and local search (`/` or `Ctrl/⌘ + K`, loads `search.json` on demand).
+- **Motion**: semantic Motion Tokens + spring curves with instant press feedback and release bounce; rich hover interactions on cards, buttons, icons, tags, categories, links and archive rows; full `prefers-reduced-motion` support.
+- **Performance & accessibility**: zero web fonts / external CSS, JS or icons (inline SVG); first screen ships 1 HTML + 1 CSS + 1 JS (~24 KB gzipped); every interaction is keyboard reachable, with `focus-visible`, ARIA semantics, 44px mobile hit targets and text contrast ≥ 4.5:1.
+- **Light & dark**: dark by default, one-click toggle at the top right; responsive for desktop / tablet / mobile.
+- **Chinese & English i18n**: built-in Simplified Chinese and English UI strings that follow the site `language`, covering both templates and client-side scripts.
+
+| Post page | List footer & page size | Code block |
 | --- | --- | --- |
-| ![文章页](docs/preview-post.png) | ![分页](docs/preview-pagination.png) | ![代码块](docs/preview-code.png) |
+| ![Post page](docs/preview-post.png) | ![Pagination](docs/preview-pagination.png) | ![Code block](docs/preview-code.png) |
 
-## 🧬 来源与致谢
+## 🧬 Origin & Acknowledgements
 
-- Apho **脱胎于 [hexo-theme-keep](https://github.com/XPoet/hexo-theme-keep)** 的设计与配置思路，感谢作者 XPoet 及 Keep 主题的贡献。
-- 感谢 [Hexo](https://hexo.io) 提供的静态博客框架。
-- 设计原则参考 Apple Human Interface Guidelines 与 HarmonyOS Design。
+- Apho is **derived from the design and configuration approach of [hexo-theme-keep](https://github.com/XPoet/hexo-theme-keep)**. Thanks to XPoet and all Keep contributors.
+- Thanks to [Hexo](https://hexo.io) for the static site framework.
+- Design principles reference the Apple Human Interface Guidelines and HarmonyOS Design.
 
-## 📖 安装与配置
+## 📖 Installation & Configuration
 
-安装步骤、配置项说明、文章写法与常见问题见 **[CONSTRUCTIONS.md](CONSTRUCTIONS.md)**。
+See **[CONSTRUCTIONS.md](CONSTRUCTIONS.md)** ([简体中文](CONSTRUCTIONS.zh-CN.md)) for installation steps, the configuration reference, writing posts and FAQ.
 
 ## 📄 License
 
-[AGPL-3.0](LICENSE)，与 [hexo-theme-keep](https://github.com/XPoet/hexo-theme-keep) 协议保持一致。
+[AGPL-3.0](LICENSE), consistent with [hexo-theme-keep](https://github.com/XPoet/hexo-theme-keep).

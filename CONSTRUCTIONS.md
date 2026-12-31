@@ -1,39 +1,41 @@
-# Apho 配置与使用说明（CONSTRUCTIONS）
+# Apho Configuration & Usage (CONSTRUCTIONS)
 
-> 本文档说明 Apho 主题的**安装、页面创建、配置项、文章写法与常见问题**。只想看效果请回到 [README.md](README.md)。
+English | [简体中文](CONSTRUCTIONS.zh-CN.md)
 
-## 1. 安装
+> This document covers **installation, page setup, configuration reference, writing posts and FAQ** for the Apho theme. For a feature overview, see [README.md](README.md).
+
+## 1. Installation
 
 ```bash
 cd your-hexo-blog
 
-# 方式一：git clone 到 themes/apho（最简单）
+# Option 1: git clone into themes/apho (simplest)
 git clone https://github.com/ssk-wh/Apho.git themes/apho
 
-# 方式二：作为子模块引用（便于跟随上游更新）
+# Option 2: add as a git submodule (easier to follow upstream updates)
 git submodule add https://github.com/ssk-wh/Apho.git themes/apho
 
-# 必需/可选插件
-npm install hexo-generator-searchdb --save   # 站内搜索（不使用搜索可跳过，并在配置里关闭 local_search）
+# Required/optional plugins
+npm install hexo-generator-searchdb --save   # local search (skip if unused and disable local_search in config)
 ```
 
-在博客根目录 `_config.yml` 中设置：
+Set the following in your site root `_config.yml`:
 
 ```yaml
 theme: apho
 
-# 站内搜索：生成 /search.json，主题按需加载
+# Local search: generates /search.json, loaded on demand by the theme
 search:
   path: search.json
   field: post
   content: true
   format: striptags
 
-# 首页分页：每页卡片数（建议 3 的倍数，默认 12）
+# Homepage pagination: cards per page (multiples of 3 recommended, default 12)
 index_generator:
   per_page: 12
 
-# 归档：合并成一页完整时间线（按年分组）
+# Archive: single timeline page grouped by year
 archive_generator:
   enabled: true
   per_page: 0
@@ -43,20 +45,20 @@ archive_generator:
   order_by: -date
 ```
 
-> 如果同时安装了 `hexo-generator-index`，主题内置的首页分页生成器会覆盖它的首页输出（第 1 页 = 置顶推荐 + N 张卡片，第 2 页起每页 N 张卡片），无需额外配置。
+> If `hexo-generator-index` is installed as well, the theme's built-in homepage generator overrides its output (page 1 = pinned recommendation + N cards, page 2+ = N cards per page). No extra configuration is needed.
 
-### 主题配置覆盖方式
+### Overriding theme configuration
 
-主题默认配置在 `themes/apho/_config.yml`。**推荐在博客根目录新建 `_config.apho.yml`**（Hexo 会自动与主题默认配置深度合并，升级主题不会丢失你的配置）。下文所有键都写在 `_config.apho.yml` 中。
+Theme defaults live in `themes/apho/_config.yml`. **Create `_config.apho.yml` in your site root** (Hexo deeply merges it with the theme defaults, so upgrades won't lose your settings). Every key below goes into `_config.apho.yml`.
 
-> **⚠️ 合并规则（重要，已实测）**
-> - 标量键（布尔、字符串、数字）直接覆盖默认值。
-> - **对象键**（如 `menu`）按子键合并：默认菜单项会保留，新加的菜单键追加在默认项之后；内置键可用 `label` 覆盖名称。如需**删除默认菜单项或调整顺序**，请直接编辑 `themes/apho/_config.yml` 的 `menu`。
-> - **数组键**不会替换默认数组，而是「默认值在前 + 自定义值去重追加」。例如 `home.per_page_options: [6, 9, 12]` 最终得到 `[12, 24, 36, 48, 6, 9]`；如需彻底替换请编辑 `themes/apho/_config.yml`（`footer.record.list`、`inject.css`、`inject.js` 默认是空数组，正常填写即可）。
+> **⚠️ Merge rules (important, verified)**
+> - Scalar keys (booleans, strings, numbers) replace the default value.
+> - **Object keys** (e.g. `menu`) merge per sub-key: default menu items are kept and new keys are appended after them; built-in keys accept `label` to override their name. To **remove default menu items or change their order**, edit `menu` in `themes/apho/_config.yml` directly.
+> - **Array keys** do not replace default arrays; the result is "defaults first + custom values deduplicated and appended". For example, `home.per_page_options: [6, 9, 12]` becomes `[12, 24, 36, 48, 6, 9]`; to fully replace it, edit `themes/apho/_config.yml` (`footer.record.list`, `inject.css` and `inject.js` default to empty arrays, so fill them normally).
 >
-> 下文所有配置项均已逐项设置并在本地生成 + 浏览器预览验证；验证发现的问题已修复并同步到本文档。
+> Every option below has been set individually and verified with local generation + browser preview; issues found during verification have been fixed and reflected in this document.
 
-## 2. 创建需要的页面
+## 2. Creating required pages
 
 ```bash
 hexo new page tags
@@ -65,223 +67,223 @@ hexo new page about
 hexo new page links
 ```
 
-| 页面 | 文件 | 要求 |
+| Page | File | Requirement |
 | --- | --- | --- |
-| 标签 | `source/tags/index.md` | 保持 `title: tags` |
-| 分类 | `source/categories/index.md` | 保持 `title: categories` |
-| 关于 | `source/about/index.md` | 保持 `title: About`，正文 Markdown |
-| 友链 | `source/links/index.md` | 保持 `title: links`；数据在 `source/_data/links.yml` |
+| Tags | `source/tags/index.md` | Keep `title: tags` |
+| Categories | `source/categories/index.md` | Keep `title: categories` |
+| About | `source/about/index.md` | Keep `title: About`; body is Markdown |
+| Links | `source/links/index.md` | Keep `title: links`; data lives in `source/_data/links.yml` |
 
-`source/_data/links.yml` 示例：
+Example `source/_data/links.yml`:
 
 ```yaml
-- name: 示例博客
+- name: Example Blog
   link: https://example.com/
-  description: 一句话介绍
+  description: One-line introduction
   avatar: https://example.com/avatar.png
 ```
 
-## 3. 配置项说明
+## 3. Configuration reference
 
-### 3.1 `base_info` 基础信息
+### 3.1 `base_info`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `title` | `"[Your Blog]"` | 站点标题（页面 `<title>`、OG、header 无障碍标签）；留空使用站点 `_config.yml` 的 `title` |
-| `author` | `"[your name]"` | 作者（页脚版权、关于页、`<meta name="author">`）；留空使用站点 `_config.yml` 的 `author` |
-| `avatar` | `""` | 头像图片路径（如 `/images/avatar.png`）：用于关于页，页头/页脚未配置 `logo` 时也显示它；留空显示字母品牌标 |
-| `logo` | `""` | 页头/页脚 logo 图片路径，优先级高于 `avatar`（两者都配时用 `logo`）；留空回退 `avatar`，都留空显示字母品牌标 |
-| `favicon` | `/images/logo.svg` | 浏览器标签图标路径；留空回退 `/images/logo.svg` |
-| `mark` | `S` | 字母品牌标中的单字母（无 `logo`/`avatar` 时生效，关于页无 `avatar` 时也用它；留空取 `name`/作者首字母大写） |
-| `name` | `"[your name]"` | 页头/页脚品牌名主体（示例占位，使用前改成自己的名字）；留空回退 `author` |
-| `suffix` | `blog` | 品牌名灰色后缀；留空（`""`）则不显示后缀与圆点 |
-| `since` | `2020` | 起始年份：首页徽章 `SINCE` 与页脚版权 `© since–当前年` |
+| `title` | `"[Your Blog]"` | Site title (page `<title>`, OG tags, header accessible label); leave empty to use `title` from site `_config.yml` |
+| `author` | `"[your name]"` | Author (footer copyright, about page, `<meta name="author">`); leave empty to use `author` from site `_config.yml` |
+| `avatar` | `""` | Avatar image path (e.g. `/images/avatar.png`): shown on the about page and as the header/footer logo when `logo` is not set; leave empty to show the letter mark |
+| `logo` | `""` | Header/footer logo image path; takes precedence over `avatar` when both are set; falls back to `avatar`, then to the letter mark |
+| `favicon` | `/images/logo.svg` | Browser tab icon path; falls back to `/images/logo.svg` when empty |
+| `mark` | `S` | Single letter for the letter mark (used when neither `logo` nor `avatar` is set, and on the about page when `avatar` is empty; if empty, takes the uppercase first letter of `name`/author) |
+| `name` | `"[your name]"` | Brand name shown in header/footer (placeholder example — change it to your own); falls back to `author` when empty |
+| `suffix` | `blog` | Grey brand suffix; leave empty (`""`) to hide the suffix and dot |
+| `since` | `2020` | Starting year: homepage badge `SINCE` and footer copyright `© since–current year` |
 
-### 3.2 `menu` 导航菜单
+### 3.2 `menu`
 
-对象结构 `{ label: 自定义名称（可选）, en: 移动端副标题（可选）, path: 路径 }`，**键的顺序即导航展示顺序**。内置键 `home / archives / tags / categories / links / about` 会自动按站点语言显示中文或英文（无需写 `label`）；`label` 仅在需要覆盖内置翻译时填写，`en` 为移动端菜单第二行副标题。可增删键，常用路径：
+Item shape `{ label: custom name (optional), en: mobile subtitle (optional), path: route }`; **key order defines display order**. Built-in keys `home / archives / tags / categories / links / about` automatically display Chinese or English based on the site language (no `label` needed); `label` is only needed to override the built-in translation, and `en` is the second-line subtitle in the mobile menu. Common routes:
 
 ```yaml
 menu:
   home:       { en: Home, path: / }
-  archives:   { en: Archive, path: /archives/ }
+  archives:   { en: Archives, path: /archives/ }
   tags:       { en: Tags, path: /tags/ }
   categories: { en: Categories, path: /categories/ }
   links:      { en: Links, path: /links/ }
   about:      { en: About, path: /about/ }
-# 自定义菜单项（非内置键）需写 label：
-#  books:    { label: 读书, en: Books, path: /books/ }
+# Custom items (non-built-in keys) need a label:
+#  books:    { label: Books, en: Books, path: /books/ }
 ```
 
-- 内置键 `home / archives / tags / categories / links / about` 自动使用 `languages/*.yml` 中的翻译，无需写 `label`；写了 `label` 则覆盖主名称。
-- `en` 仅在移动端菜单作为副标题显示，且与主名称不同时才显示。
-- ⚠️ 在 `_config.apho.yml` 中配置 `menu` 会与主题默认 6 个菜单项合并（默认项保留在前，新键追加在后）；自定义键未写 `label` 时会直接显示键名。删除默认菜单项或调整顺序请修改 `themes/apho/_config.yml`。
+- Built-in keys `home / archives / tags / categories / links / about` use translations in `languages/*.yml`; setting `label` overrides the primary name.
+- `en` is only shown as a subtitle in the mobile menu, and only when it differs from the primary name.
+- ⚠️ Configuring `menu` in `_config.apho.yml` merges with the theme's default 6 items (defaults stay first, new keys are appended). A custom key without `label` displays the raw key name. To remove default items or reorder them, edit `themes/apho/_config.yml`.
 
-### 3.3 `first_screen` 首页首屏
+### 3.3 `first_screen`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `enable` | `true` | 是否显示首页 hero 首屏；`false` 时首页直接显示全部文章卡片网格（含置顶文章及置顶标识），标题变为「文章列表 / Posts」 |
-| `badge` | `"HELLO, WORLD"` | 顶部小徽章文案；留空回退 `HELLO, WORLD`（当前无隐藏徽章开关） |
-| `title` | `""` | 主标题第一行；留空使用内置文案（随站点语言切换中英文） |
-| `title_accent` | `""` | 主标题第二行（渐变强调）；留空使用内置文案 |
-| `description` | `""` | 内容定位说明，如 `"Linux · C++ · Qt · 系统与工具笔记"`；留空不显示 |
-| `tagline` | `"Keep writing and Keep loving."` | 个人格言；留空不显示。非空时同时用于首页 `<title>` 后缀、页脚文案与关于页副标题 |
-| `announcement` | `""` | 公告/签名，可留空（留空不显示） |
+| `enable` | `true` | Whether to render the homepage hero; when `false` the homepage shows the full post grid directly (including pinned posts and their pinned badge) and the heading becomes "Posts / 文章列表" |
+| `badge` | `"HELLO, WORLD"` | Small badge text at the top; falls back to `HELLO, WORLD` when empty (there is currently no option to hide the badge) |
+| `title` | `""` | First line of the hero title; falls back to built-in text (switches between Chinese/English with site language) |
+| `title_accent` | `""` | Second line of the hero title (gradient accent); falls back to built-in text |
+| `description` | `""` | Content positioning line, e.g. `"Linux · C++ · Qt · system & tooling notes"`; hidden when empty |
+| `tagline` | `"Keep writing and Keep loving."` | Personal tagline; hidden when empty. When non-empty it is also used as the homepage `<title>` suffix, footer line and about-page subtitle |
+| `announcement` | `""` | Announcement / signature; optional (hidden when empty) |
 
-### 3.4 `social_contact` 社交链接
+### 3.4 `social_contact`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `github` | `""` | GitHub 主页链接：显示首页 hero 的 GitHub 按钮、页脚/关于页社交图标；留空全部不显示 |
-| `email` | `""` | 邮箱地址：页脚/关于页 `mailto:` 按钮；留空不显示 |
-| `rss` | `/atom.xml` | RSS 路径：页脚/关于页 RSS 按钮链接，同时作为 `<head>` 中 `<link rel="alternate">` 的 `href`；留空则按钮与 head 链接都不输出 |
+| `github` | `""` | GitHub profile link: shows the GitHub button in the homepage hero and social icons in footer/about; hidden everywhere when empty |
+| `email` | `""` | Email address: `mailto:` button in footer/about; hidden when empty |
+| `rss` | `/atom.xml` | RSS path: link for the footer/about RSS button and the `href` of `<link rel="alternate">` in `<head>`; when empty neither the button nor the head link is rendered |
 
-### 3.5 `scroll` 滚动行为
+### 3.5 `scroll`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `progress_bar` | `true` | 文章页顶部阅读进度条；`false` 时隐藏（`body` 加 `no-progress`） |
+| `progress_bar` | `true` | Reading progress bar at the top of post pages; when `false` it is hidden (`body` gets `no-progress`) |
 
-### 3.6 `home` 首页文章列表
+### 3.6 `home`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `per_page_options` | `[12, 24, 36, 48]` | 列表底部「每页显示」选项；仅保留 `≥3` 且为 3 的倍数的值。默认每页条数取站点 `index_generator.per_page`。⚠️ 在 `_config.apho.yml` 配置会与默认数组**合并追加**（如 `[6,9,12]` → `[12,24,36,48,6,9]`）；要完全替换请改主题 `_config.yml`。建议把默认每页条数包含在选项中，否则可能没有高亮按钮 |
-| `show_stats` | `true` | hero 统计卡（文章数/分类数/标签数/起始年）；`false` 隐藏整块统计 |
-| `show_category` | `true` | 封面左上角显示分类标签；同时作用于首页置顶 hero 卡、网格卡片及客户端重排卡片 |
-| `show_tags` | `true` | 卡片底部显示标签；同时作用于首页置顶 hero 卡、网格卡片及客户端重排卡片 |
-| `post_datetime` | `created` | 卡片日期：`created` 发布日期 / `updated` 最后修改时间（取 git 提交时间）；同时作用于置顶 hero 卡与网格卡片。使用 `updated` 需完整 git 历史（浅克隆先 `git fetch --unshallow`），取不到时回退 `updated` 字段或发布日期 |
+| `per_page_options` | `[12, 24, 36, 48]` | "Posts per page" options at the bottom of the list; only values `≥3` and divisible by 3 are kept. The default page size comes from site `index_generator.per_page`. ⚠️ Setting this in `_config.apho.yml` **merges and appends** to the defaults (e.g. `[6,9,12]` → `[12,24,36,48,6,9]`); edit the theme `_config.yml` to replace it completely. Include the default page size in the options, otherwise no button may be highlighted |
+| `show_stats` | `true` | Hero stat cards (posts / categories / tags / start year); `false` hides the whole block |
+| `show_category` | `true` | Category label at the top-left of covers; applies to the pinned hero card, grid cards and client-rendered cards |
+| `show_tags` | `true` | Tags at the bottom of cards; applies to the pinned hero card, grid cards and client-rendered cards |
+| `post_datetime` | `created` | Card date: `created` publish date / `updated` last modified time (from git commit time); applies to both the pinned hero card and grid cards. Using `updated` requires full git history (run `git fetch --unshallow` on shallow clones); falls back to the `updated` field or publish date when unavailable |
 
-### 3.7 `post` 文章页
+### 3.7 `post`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `word_count.wordcount` | `true` | 文章信息区显示字数；`false` 只隐藏字数（与 `min2read` 独立） |
-| `word_count.min2read` | `true` | 文章信息区显示预计阅读时长；`false` 只隐藏阅读时长 |
-| `datetime_format` | `YYYY-MM-DD` | 日期显示格式（支持 `YYYY` `MM` `DD` `HH` `mm` `ss`），同时作用于文章页日期/「更新于」、首页置顶卡与网格卡片（含客户端重排） |
+| `word_count.wordcount` | `true` | Show word count in post metadata; `false` hides only the word count (independent of `min2read`) |
+| `word_count.min2read` | `true` | Show estimated reading time in post metadata; `false` hides only the reading time |
+| `datetime_format` | `YYYY-MM-DD` | Date display format (supports `YYYY` `MM` `DD` `HH` `mm` `ss`); applies to post date/"Updated", homepage pinned card and grid cards (including client-side re-render) |
 
-### 3.8 `toc` 文章目录
+### 3.8 `toc`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `enable` | `true` | 是否生成文章目录；`false` 同时隐藏桌面右侧粘性目录与移动端折叠目录；单篇文章可在 front-matter 写 `toc: false` 关闭 |
-| `number` | `false` | `true` 时目录项前加序号（`1.`、`1.1` 等）；`false` 不显示序号 |
+| `enable` | `true` | Whether to generate the table of contents; `false` hides both the desktop sticky TOC and the mobile collapsible TOC; a single post can opt out with `toc: false` in front-matter |
+| `number` | `false` | When `true`, prefix TOC entries with numbers (`1.`, `1.1`, ...); `false` shows no numbers |
 
-### 3.9 `code_block` 代码块
+### 3.9 `code_block`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `tools.enable` | `true` | `true` 时给代码块顶栏加语言标签与「复制代码」按钮；`false` 时完全不加顶栏（`body[data-code-tools="false"]`，代码块保持原样） |
+| `tools.enable` | `true` | When `true`, adds a language label and "Copy code" button to code blocks; when `false`, adds no toolbar at all (`body[data-code-tools="false"]`, code blocks stay untouched) |
 
-### 3.10 `local_search` 站内搜索
+### 3.10 `local_search`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `enable` | `true` | 是否启用站内搜索；`false` 时隐藏页头搜索按钮与搜索弹窗（无需安装 `hexo-generator-searchdb`） |
-| `path` | `/search.json` | 搜索索引文件路径（带前导 `/`）；**必须与站点 `_config.yml` 的 `search.path` 生成结果一致**（默认 `search.json` → `/search.json`），否则搜索请求 404 |
+| `enable` | `true` | Whether to enable local search; `false` hides the header search button and the search modal (no need to install `hexo-generator-searchdb`) |
+| `path` | `/search.json` | Search index file path (leading `/`); **must match the output of `search.path` in site `_config.yml`** (default `search.json` → `/search.json`), otherwise search requests 404 |
 
-快捷键：`/` 或 `Ctrl/⌘ + K` 打开搜索；`↑` `↓` 选择、`Enter` 打开、`Esc` 关闭。
+Shortcuts: `/` or `Ctrl/⌘ + K` opens search; `↑` `↓` to select, `Enter` to open, `Esc` to close.
 
-### 3.11 `comment` 评论
+### 3.11 `comment`
 
-目前支持 Waline，评论区滚动进入视口或点击「加载评论区」时才加载资源。
+Waline is supported. Resources are only loaded when the comment section scrolls into view or the "Load comments" button is clicked.
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `enable` | `false` | 是否启用评论（需同时配置 `waline.server_url`，否则不显示评论区）；单篇文章可写 `comments: false` 关闭 |
-| `use` | `waline` | 评论系统（目前仅支持 `waline`；填写其他值时评论区隐藏） |
-| `waline.server_url` | `""` | Waline 服务端地址，如 `https://your-waline-server.example.com/`；留空不显示评论区 |
-| `waline.reaction` | `true` | 是否显示表情回应（传给 Waline 初始化参数 `reaction`） |
-| `waline.version` | `"3"` | Waline 客户端主版本，决定从 jsDelivr 加载 `@waline/client@v<version>/dist/`；修改前确认 CDN 存在对应大版本 |
+| `enable` | `false` | Whether to enable comments (`waline.server_url` must also be set, otherwise the section is hidden); a single post can opt out with `comments: false` |
+| `use` | `waline` | Comment system (only `waline` is supported; any other value hides the comment section) |
+| `waline.server_url` | `""` | Waline server URL, e.g. `https://your-waline-server.example.com/`; leave empty to hide the comment section |
+| `waline.reaction` | `true` | Whether to show emoji reactions (passed to Waline as `reaction`) |
+| `waline.version` | `"3"` | Waline client major version; controls the jsDelivr import `@waline/client@v<version>/dist/`. Make sure the CDN has that major version before changing it |
 
 ### 3.12 `rss`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `enable` | `true` | `false` 时移除 `<head>` 的 RSS `<link rel="alternate">`（包括 `hexo-generator-feed` 自动注入的那一条），并隐藏页脚/关于页 RSS 按钮；配合 `social_contact.rss` 控制路径。注意：**`false` 只隐藏/不引用 RSS，不会停止 `hexo-generator-feed` 生成 `public/atom.xml`**，彻底关闭需移除/停用该插件或设置 `feed.autodiscovery: false` |
+| `enable` | `true` | When `false`, removes the RSS `<link rel="alternate">` from `<head>` (including the one auto-injected by `hexo-generator-feed`) and hides the footer/about RSS buttons; pair with `social_contact.rss` for the path. Note: **`false` only hides/stops referencing RSS, it does not stop `hexo-generator-feed` from generating `public/atom.xml`**; to fully disable it, remove/disable the plugin or set `feed.autodiscovery: false` |
 
 ### 3.13 `lazyload`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `enable` | `true` | `true` 时给**文章正文中的图片**自动添加 `loading="lazy" decoding="async"`；`false` 时不处理正文图片（封面、头像等模板图片自带 `loading` 属性不受此开关影响） |
+| `enable` | `true` | When `true`, automatically adds `loading="lazy" decoding="async"` to **images inside post content**; when `false`, post content images are left untouched (template images such as covers and avatars carry their own `loading` attribute and are unaffected) |
 
-### 3.14 `footer` 页脚
+### 3.14 `footer`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `record.enable` | `false` | 是否显示备案信息；`false` 时忽略 `record.list` |
-| `record.list` | `[]` | 备案列表，每项 `code` 必填；`link` 可选，填了渲染为外链，不填只显示纯文本。形如 `- code: 备案号  link: https://beian.miit.gov.cn` |
+| `record.enable` | `false` | Whether to show filing/record information; `false` ignores `record.list` |
+| `record.list` | `[]` | List of records; `code` is required and `link` is optional — with `link` it renders as an external link, without it as plain text. Example: `- code: "ICP Record No."  link: https://beian.miit.gov.cn` |
 
-### 3.15 `inject` 自定义注入
+### 3.15 `inject`
 
-| 键 | 默认值 | 说明 |
+| Key | Default | Description |
 | --- | --- | --- |
-| `enable` | `false` | 是否把下面列表注入页面；`false` 时完全忽略 `css` / `js` 列表 |
-| `css` | `[]` | 额外 CSS 路径列表（相对于站点根目录），在主题样式之后注入到 `<head>` |
-| `js` | `[]` | 额外 JS 路径列表，在 `</body>` 前、主题 `main.js` 之后注入（非 `defer`，按列表顺序执行） |
+| `enable` | `false` | Whether to inject the lists below; `false` ignores both `css` and `js` |
+| `css` | `[]` | Extra CSS paths (relative to site root), injected into `<head>` after the theme stylesheet |
+| `js` | `[]` | Extra JS paths, injected before `</body>` after the theme's `main.js` (no `defer`, executed in list order) |
 
-## 4. 文章写法
+## 4. Writing posts
 
-常规 Hexo Front-matter，Apho 额外支持以下字段：
+Standard Hexo front-matter. Apho additionally supports:
 
 ```yaml
 ---
-title: 文章标题
+title: Post title
 date: 2025-07-22 10:00:00
 tags: [Linux, Qt]
 categories: Linux
-cover: /images/cover.png   # 可选：手动指定封面（优先于自动选图）
-sticky: 9002               # 可选：置顶权重，数字越大越靠前；首页 hero 展示权重最高者
-toc: false                 # 可选：关闭本文目录
-comments: false            # 可选：关闭本文评论
+cover: /images/cover.png   # optional: manual cover (takes precedence over auto selection)
+sticky: 9002               # optional: pin weight, higher = earlier; the highest one is featured in the homepage hero
+toc: false                 # optional: disable TOC for this post
+comments: false            # optional: disable comments for this post
 ---
 ```
 
-### 封面规则
+### Cover rules
 
-1. Front-matter 写了 `cover` → 直接使用；
-2. 否则扫描文章内容里的本地图片：要求真实尺寸 ≥ **480×260**，按「宽高比最接近 2.3:1」选出最佳（同比例优先高分辨率）；
-3. 图片会铺满封面并略微斜放，叠加分类色渐变、网格线与圆圈装饰，hover 时旋转放大；
-4. 没有可用图片 → 分类首字母 + 渐变动效封面。
+1. If front-matter `cover` is set → use it directly;
+2. Otherwise scan local images referenced in the post content: real dimensions must be ≥ **480×260**, and the image with the aspect ratio closest to 2.3:1 wins (higher resolution preferred on ties);
+3. The image fills the cover and is tilted slightly, with a category-hue gradient, grid lines and an orb ring layered on top; it rotates and zooms on hover;
+4. If no usable image exists → category initial + animated gradient cover.
 
-图片建议放在文章同名资源目录（站点开启 `post_asset_folder: true`），用相对文件名引用。
+Put images in the post's asset folder (enable `post_asset_folder: true` in site config) and reference them by relative filename.
 
-### 置顶与首页分页
+### Pinning and homepage pagination
 
-- 首页第 1 页：hero 右侧展示 `sticky` 数值最高的一篇（同权重取日期更新）；下面网格展示其余文章。
-- 每页张数取站点 `index_generator.per_page`（默认 12，3 列 × 4 行整行对齐）。
-- 列表底部可切换 `12 / 24 / 36 / 48` 篇每页（由 `home.per_page_options` 决定），无刷新重排并写入 `localStorage('apho-per-page')`；也支持 `?per=24&page=2` 直接打开。
-- 「更新于」显示的是文章文件最后一次 git 提交日期；浅克隆仓库需先 `git fetch --unshallow` 才能读取完整历史。
+- Homepage page 1: the right hero shows the post with the highest `sticky` value (newest date on ties); the grid below shows the remaining posts.
+- Cards per page come from site `index_generator.per_page` (default 12, 3 columns × 4 rows for clean alignment).
+- The list footer switches between `12 / 24 / 36 / 48` posts per page (`home.per_page_options`), re-renders without reload and stores the choice in `localStorage('apho-per-page')`; `?per=24&page=2` also works directly.
+- "Updated" shows the last git commit date of the post file; shallow clones need `git fetch --unshallow` to read the full history.
 
-## 5. 多语言（i18n）
+## 5. Internationalization (i18n)
 
-主题内置简体中文（`zh-CN`）与英文（`en`）两套界面文案，位于 `languages/zh-CN.yml`、`languages/en.yml`；`languages/default.yml` 为英文回退（站点语言不在内置列表时使用）。
+The theme bundles Simplified Chinese (`zh-CN`) and English (`en`) UI strings in `languages/zh-CN.yml` and `languages/en.yml`; `languages/default.yml` is the English fallback (used when the site language is not built in).
 
-在**博客根目录 `_config.yml`** 中设置站点语言即可切换：
+Set the site language in your **site root `_config.yml`**:
 
 ```yaml
-language: zh-CN   # 简体中文界面
-# language: en    # 英文界面
+language: zh-CN   # Simplified Chinese UI
+# language: en    # English UI
 ```
 
-- 覆盖范围：模板静态文案（导航、搜索、归档/分类/标签/友链/关于页、文章页目录/上下篇/评论、分页、页脚、无障碍 aria 文案等）与客户端脚本动态生成的文案（分页切换后的卡片、搜索结果提示、代码复制按钮、主题切换按钮、Waline 加载状态等）。
-- 首页首屏 `first_screen.title` / `title_accent` 留空时使用内置双语标题；填了自定义值则始终使用自定义值。
-- 文章标题、摘要、标签等**内容本身**不会被翻译。
-- 自定义翻译：修改主题 `languages/<lang>.yml`（键结构保持一致）；如需新增语言，复制 `en.yml` 为 `languages/<code>.yml` 并翻译，再在站点 `_config.yml` 设置对应的 `language`。
-- 文案中的 `%s` 为数字占位符（如 `%s min read`），翻译时请保留。
+- Coverage: static template strings (navigation, search, archive/category/tag/links/about pages, post TOC/prev-next/comments, pagination, footer, accessible aria labels, etc.) and client-side dynamic strings (cards after page-size switching, search hints/empty states, copy button, theme toggle and Waline loading states, etc.).
+- When `first_screen.title` / `title_accent` are empty, built-in bilingual titles are used; custom values are always used as-is.
+- Post titles, excerpts, tags and other **content** are not translated.
+- Custom translations: edit `languages/<lang>.yml` (keep the same key structure); to add a language, copy `en.yml` to `languages/<code>.yml`, translate it, then set the matching `language` in site `_config.yml`.
+- `%s` in strings is a numeric placeholder (e.g. `%s min read`); keep it when translating.
 
-## 6. 常见问题
+## 6. FAQ
 
-**搜索打开为空 / 404？** 确认已安装 `hexo-generator-searchdb`，站点 `_config.yml` 的 `search.path` 为 `search.json`，重新生成后检查 `public/search.json`；`hexo server` 运行期间执行 `hexo clean/generate` 后需重启 server。
+**Search is empty / 404?** Make sure `hexo-generator-searchdb` is installed, site `_config.yml` has `search.path: search.json`, and `public/search.json` exists after generating. If you run `hexo clean/generate` while `hexo server` is running, restart the server.
 
-**文章有图但封面仍是首字母？** 自动选图只识别文章内引用的本地图片，且要求尺寸 ≥480×260、宽高比在 0.4–6 之间；小图标、外链图片会被忽略。用 front-matter `cover:` 可强制指定。
+**A post has images but the cover is still the initial?** Auto selection only reads local images referenced in the post, requiring dimensions ≥480×260 and aspect ratio within 0.4–6; small icons and external images are ignored. Use front-matter `cover:` to force one.
 
-**评论加载失败？** 确认 `comment.enable: true` 且 `waline.server_url` 可访问、浏览器能访问 `cdn.jsdelivr.net`。
+**Comments fail to load?** Confirm `comment.enable: true`, `waline.server_url` is reachable, and the browser can access `cdn.jsdelivr.net`.
 
-**导航里的友链 / 关于页 404？** 需先 `hexo new page links`、`hexo new page about` 且页面标题分别为 `links` / `About`。
+**Links / About page 404?** Create them first with `hexo new page links` and `hexo new page about`, keeping titles `links` / `About`.
 
-**改了主题不生效？** `hexo server` 不热更新主题文件，重启服务；确认站点 `_config.yml` 已设置 `theme: apho`。
+**Theme changes don't apply?** `hexo server` does not hot-reload theme files — restart it; also confirm `theme: apho` is set in site `_config.yml`.
 
-**代码块行号错位？** Apho 已统一行号与代码行样式，无需额外配置；不要给 `.gutter .line` 再加 `display: block`。
+**Code block line numbers are misaligned?** Apho already unifies gutter and code line styles; no extra config is needed. Do not add `display: block` to `.gutter .line`.
