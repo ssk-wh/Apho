@@ -252,7 +252,7 @@ Put images in the post's asset folder (enable `post_asset_folder: true` in site 
 
 ### Pinning and homepage pagination
 
-- Homepage page 1: the right hero shows the post with the highest `sticky` value (newest date on ties); the grid below shows the remaining posts.
+- Homepage page 1: the right hero shows up to 3 posts with the highest `sticky` values (newest date on ties) as an overlapping fan — hover or keyboard-focus expands the stack so any card can be clicked (with 2 posts the back card fans left and the front card right; with 3 posts the back card tilts left, the middle stays centred and the front card tilts right). With a single pinned post it renders as one card; with no pinned posts it falls back to the latest post. The remaining posts fill the grid below; featured posts are excluded from the grid and pagination.
 - Cards per page come from site `index_generator.per_page` (default 12, 3 columns × 4 rows for clean alignment).
 - The list footer switches between `12 / 24 / 36 / 48` posts per page (`home.per_page_options`), re-renders without reload and stores the choice in `localStorage('apho-per-page')`; `?per=24&page=2` also works directly.
 - "Updated" shows the last git commit date of the post file; shallow clones need `git fetch --unshallow` to read the full history.

@@ -35,6 +35,20 @@ function firstScreenEnabled() {
   return fsCfg.enable !== false;
 }
 
+function postKey(post) {
+  return String((post && (post._id || post.path || post.title)) || '');
+}
+
+/* Up to 3 pinned posts (highest sticky weight, newest on ties); fall back to the latest post. */
+function selectFeatured(all, enabled) {
+  if (!enabled || !all || !all.length) return [];
+  const pinned = all
+    .filter((p) => p.sticky && Number(p.sticky) > 0)
+    .sort((a, b) => (Number(b.sticky) - Number(a.sticky)) || (new Date(b.date) - new Date(a.date)));
+  if (pinned.length) return pinned.slice(0, 3);
+  return [all[0]];
+}
+
 function getPageSizeOptions() {
   const homeCfg = themeConfig().home || {};
   const configured = Array.isArray(homeCfg.per_page_options) ? homeCfg.per_page_options : [12, 24, 36, 48];
@@ -102,21 +116,22 @@ function toCard(post) {
   };
 }
 
-/* ---------- 1. Homepage pagination (featured + N grid cards on page 1) ---------- */
+/* ---------- 1. Homepage pagination (featured pins + N grid cards on page 1) ---------- */
 hexo.extend.generator.register('index', function (locals) {
   const sortedPosts = helper('sortedPosts');
   const perPage = getPerPage();
   const all = sortedPosts(locals.posts);
   const useFeatured = firstScreenEnabled() && all.length > 0;
-  const featured = useFeatured ? all[0] : null;
-  const grid = featured ? all.slice(1) : all;
+  const featuredPosts = selectFeatured(all, useFeatured);
+  const featuredKeys = new Set(featuredPosts.map(postKey));
+  const grid = all.filter((p) => !featuredKeys.has(postKey(p)));
   const totalPages = Math.max(1, Math.ceil(grid.length / perPage));
   const urlPath = (n) => (n > 1 ? 'page/' + n + '/' : '');
   const routes = [];
 
   for (let i = 1; i <= totalPages; i++) {
     const pageGrid = grid.slice((i - 1) * perPage, i * perPage);
-    const posts = i === 1 && featured ? [featured].concat(pageGrid) : pageGrid;
+    const posts = i === 1 && featuredPosts.length ? featuredPosts.concat(pageGrid) : pageGrid;
     routes.push({
       path: urlPath(i),
       layout: ['index'],
@@ -127,6 +142,7 @@ hexo.extend.generator.register('index', function (locals) {
         current: i,
         current_url: urlPath(i),
         posts: posts,
+        featured_posts: i === 1 ? featuredPosts : [],
         prev: i > 1 ? i - 1 : 0,
         prev_link: i > 1 ? urlPath(i - 1) : '',
         next: i < totalPages ? i + 1 : 0,
@@ -144,8 +160,9 @@ hexo.extend.generator.register('apho-posts', function (locals) {
   const perPage = getPerPage();
   const all = sortedPosts(locals.posts);
   const useFeatured = firstScreenEnabled() && all.length > 0;
-  const featured = useFeatured ? all[0] : null;
-  const grid = featured ? all.slice(1) : all;
+  const featuredPosts = selectFeatured(all, useFeatured);
+  const featuredKeys = new Set(featuredPosts.map(postKey));
+  const grid = all.filter((p) => !featuredKeys.has(postKey(p)));
   const homeCfg = themeConfig().home || {};
   const payload = {
     perPage: perPage,
@@ -154,7 +171,7 @@ hexo.extend.generator.register('apho-posts', function (locals) {
       showCategory: homeCfg.show_category !== false,
       showTags: homeCfg.show_tags !== false
     },
-    featured: featured ? toCard(featured) : null,
+    featured: featuredPosts.length ? toCard(featuredPosts[0]) : null,
     posts: grid.map(toCard)
   };
   return {

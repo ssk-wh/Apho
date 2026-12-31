@@ -13,19 +13,26 @@
   const showCategory = homeCfg.show_category !== false;
   const showTags = homeCfg.show_tags !== false;
 
-  // 首页 hero 右侧：置顶权重（sticky 数值）最高的一篇；权重相同取日期更新者；无置顶回退最新一篇
-  const pinnedTop = posts.filter((p) => p.sticky).sort((a, b) => (Number(b.sticky) - Number(a.sticky)) || (new Date(b.date) - new Date(a.date)));
-  const featuredPost = showHero ? (pinnedTop[0] || posts[0] || null) : null;
-  const gridPosts = featuredPost ? posts.filter((p) => p._id !== featuredPost._id) : posts;
+  // 首页 hero 右侧：置顶权重最高的最多 3 篇（同权重取日期更新者）；无置顶回退最新一篇
+  const postKey = (p) => String((p && (p._id || p.path || p.title)) || '');
+  const pinnedTop = posts
+    .filter((p) => p.sticky && Number(p.sticky) > 0)
+    .sort((a, b) => (Number(b.sticky) - Number(a.sticky)) || (new Date(b.date) - new Date(a.date)));
+  const featuredPosts = showHero
+    ? (Array.isArray(page.featured_posts) && page.featured_posts.length
+        ? page.featured_posts
+        : (pinnedTop.length ? pinnedTop.slice(0, 3) : (posts[0] ? [posts[0]] : [])))
+    : [];
+  const featuredKeys = new Set(featuredPosts.map(postKey));
+  const gridPosts = featuredPosts.length ? posts.filter((p) => !featuredKeys.has(postKey(p))) : posts;
 
-  let fp = null;
-  if (featuredPost) {
+  const featuredCards = featuredPosts.map((featuredPost) => {
     const fCats = featuredPost.categories && featuredPost.categories.toArray ? featuredPost.categories.toArray() : [];
     const fCat = fCats.length ? fCats[0] : null;
     const fCatName = fCat ? fCat.name : __('common.uncategorized');
     const fTags = featuredPost.tags && featuredPost.tags.toArray ? featuredPost.tags.toArray() : [];
     const fCardDate = homeCfg.post_datetime === 'updated' ? (postUpdated(featuredPost) || featuredPost.date) : featuredPost.date;
-    fp = {
+    return {
       url: url_for(featuredPost.path),
       title: featuredPost.title,
       catName: fCatName,
@@ -39,7 +46,7 @@
       excerpt: postExcerpt(featuredPost, 110),
       cover: postCover(featuredPost)
     };
-  }
+  });
 %>
 <% if (showHero) { %>
 <section class="hero" id="hero">
@@ -83,44 +90,21 @@
       <% } %>
     </div>
 
-    <% if (fp) { %>
+    <% if (featuredCards.length) { %>
     <aside class="hero-feature" aria-label="<%= __('home.pinned_recommend') %>">
       <div class="hero-feature-head">
         <span class="hero-feature-label"><svg width="13" height="13" aria-hidden="true"><use href="#i-bookmark"/></svg>PINNED</span>
-        <span class="hero-feature-sub"><%= __('home.pinned_recommend') %></span>
+        <span class="hero-feature-sub"><%= __('home.pinned_recommend') %><% if (featuredCards.length > 1) { %> · <%= featuredCards.length %><% } %></span>
       </div>
-      <a class="hero-card" href="<%= fp.url %>" style="--hue:<%= fp.hue %>">
-        <span class="card-cover hero-card-cover<%= fp.cover ? ' has-photo' : '' %>">
-          <% if (fp.cover) { %>
-          <img class="cover-photo" src="<%= fp.cover %>" alt="" loading="eager" fetchpriority="high" decoding="async">
-          <span class="cover-grid"></span>
-          <span class="cover-orb"></span>
-          <% } else { %>
-          <span class="cover-orb"></span>
-          <span class="cover-grid"></span>
-          <span class="cover-glyph"><%= fp.glyph %></span>
-          <% } %>
-          <% if (showCategory) { %><span class="cover-cat"><%= fp.catName %></span><% } %>
-          <span class="cover-index">FEATURED</span>
-        </span>
-        <span class="hero-card-body">
-          <span class="hero-card-meta">
-            <span class="meta-item"><svg width="13" height="13" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="<%= fp.dateXml %>"><%= fp.dateText %></time></span>
-            <span class="meta-dot"></span>
-            <span class="meta-item"><svg width="13" height="13" aria-hidden="true"><use href="#i-clock"/></svg><%= __('post.minute_read', fp.readTime) %></span>
-          </span>
-          <span class="hero-card-title"><%= fp.title %></span>
-          <span class="hero-card-excerpt"><%= fp.excerpt %></span>
-          <span class="hero-card-foot">
-            <% if (showTags && fp.tags.length) { %>
-            <span class="tag-list">
-              <% fp.tags.forEach((tag) => { %><span class="tag">#<%= tag.name %></span><% }) %>
-            </span>
-            <% } %>
-            <span class="card-arrow" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></span>
-          </span>
-        </span>
-      </a>
+      <% if (featuredCards.length === 1) { %>
+        <%- partial('_partial/hero-card', { card: featuredCards[0], showCategory: showCategory, showTags: showTags, fanPos: '', coverIndex: 'FEATURED' }) %>
+      <% } else { %>
+      <div class="hero-fan hero-fan--<%= featuredCards.length %>">
+        <% featuredCards.forEach((card, i) => { const fanPos = i === 0 ? 'top' : (featuredCards.length === 3 && i === 1 ? 'mid' : 'left'); %>
+          <%- partial('_partial/hero-card', { card: card, showCategory: showCategory, showTags: showTags, fanPos: fanPos, coverIndex: 'FEATURED' }) %>
+        <% }) %>
+      </div>
+      <% } %>
     </aside>
     <% } %>
   </div>

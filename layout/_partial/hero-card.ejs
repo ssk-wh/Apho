@@ -1,0 +1,40 @@
+<%
+  const c = card || {};
+  const isFan = typeof fanPos === 'string' && fanPos.length > 0;
+  const fanClass = isFan ? ' hero-fan-card fc-' + fanPos : '';
+  const catVisible = typeof showCategory === 'undefined' ? true : showCategory;
+  const tagsVisible = typeof showTags === 'undefined' ? true : showTags;
+  const indexLabel = typeof coverIndex === 'string' && coverIndex ? coverIndex : 'FEATURED';
+%>
+<a class="hero-card<%= fanClass %>" href="<%= c.url %>" style="--hue:<%= c.hue %>">
+  <span class="card-cover hero-card-cover<%= c.cover ? ' has-photo' : '' %>">
+    <% if (c.cover) { %>
+    <img class="cover-photo" src="<%= c.cover %>" alt="" loading="eager" fetchpriority="<%= isFan && fanPos !== 'top' ? 'auto' : 'high' %>" decoding="async" draggable="false">
+    <span class="cover-grid"></span>
+    <span class="cover-orb"></span>
+    <% } else { %>
+    <span class="cover-orb"></span>
+    <span class="cover-grid"></span>
+    <span class="cover-glyph"><%= c.glyph %></span>
+    <% } %>
+    <% if (catVisible) { %><span class="cover-cat"><%= c.catName %></span><% } %>
+    <span class="cover-index"><%= indexLabel %></span>
+  </span>
+  <span class="hero-card-body">
+    <span class="hero-card-meta">
+      <span class="meta-item"><svg width="13" height="13" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="<%= c.dateXml %>"><%= c.dateText %></time></span>
+      <span class="meta-dot"></span>
+      <span class="meta-item"><svg width="13" height="13" aria-hidden="true"><use href="#i-clock"/></svg><%= __('post.minute_read', c.readTime) %></span>
+    </span>
+    <span class="hero-card-title"><%= c.title %></span>
+    <span class="hero-card-excerpt"><%= c.excerpt %></span>
+    <span class="hero-card-foot">
+      <% if (tagsVisible && c.tags && c.tags.length) { %>
+      <span class="tag-list">
+        <% c.tags.forEach((tag) => { %><span class="tag">#<%= tag.name %></span><% }) %>
+      </span>
+      <% } %>
+      <span class="card-arrow" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow-right"/></svg></span>
+    </span>
+  </span>
+</a>
