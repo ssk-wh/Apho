@@ -674,7 +674,7 @@ html:not(.js) .per-page-bar { display: none; }
 .toc-mobile summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 650; font-size: .92rem; list-style: none; }
 .toc-mobile summary::-webkit-details-marker { display: none; }
 .toc-mobile[open] summary { margin-bottom: 10px; }
-.post-aside { display: none; }
+.post-aside { display: none; align-self: stretch; }
 @media (min-width: 1080px) { .post-aside { display: block; } .toc-mobile { display: none; } }
 .toc-card {
   position: sticky; top: calc(var(--header-h) + 22px);
